@@ -1,9 +1,10 @@
 {
-  "version": "1.1.1",
-  "sha256": "c99016ef9b656bfc9f37c667758495c58aec5007eb359600290f2943c92719da",
+  "version": "1.2.0",
+  "sha256": "dc9ed20dd20c5f2e5ae3b777aeee15ab15665401b3a661299534508776cd1d38",
   "notes": [
-    "Fuel now reads in the same minutes you pick before a match",
-    "On afterburner it also shows how long you have at that burn",
-    "\"Turn home now\" no longer comes too early because you used the burner"
+    "3D replays of your matches, with every missile, bomb and kill",
+    "A coach that compares you with the top scorers in your own matches and sets you a goal",
+    "Debrief after each match, and a logbook of everything you've flown",
+    "Your kills show in gold, and the screen reacts to kills, damage and high G (Settings, Map, Screen effects)"
   ]
 }
