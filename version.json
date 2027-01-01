@@ -1,9 +1,9 @@
 {
-  "version": "1.1.0",
-  "sha256": "2f0ba243e87a9cdce8ea16064a51d8eefc06f429119be602a5ae795ad078f732",
+  "version": "1.1.1",
+  "sha256": "c99016ef9b656bfc9f37c667758495c58aec5007eb359600290f2943c92719da",
   "notes": [
-    "Your aircraft now flies in 3D on the loading screen, with barrel rolls, afterburners and lightning",
-    "Click the sky to make it roll",
-    "Switch back any time: Settings, Loading screen, Classic"
+    "Fuel now reads in the same minutes you pick before a match",
+    "On afterburner it also shows how long you have at that burn",
+    "\"Turn home now\" no longer comes too early because you used the burner"
   ]
 }

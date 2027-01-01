@@ -149,7 +149,7 @@ while (Test-Path -LiteralPath `$flag) {
   if ($env:WT_TEST_APP) { Start-Process $exe -ArgumentList $a.Replace('-WindowStyle Hidden ', '') } else { Start-Process $exe -ArgumentList $a -WindowStyle Hidden }
 }
 # ---- Updates. Nothing is downloaded until the person clicks Update now. ----
-$version = '1.1.0'
+$version = '1.1.1'
 $repo    = 'RedFox50/warthunder-monitor'
 $source  = if ($env:WT_TEST_UPDATE) { $env:WT_TEST_UPDATE } elseif ($repo) { "https://raw.githubusercontent.com/$repo/HEAD/" } else { '' }
 $latest  = $null
@@ -664,7 +664,7 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let demo=new URLSearchParams(location.search).get("demo");
 let metric=store.get("units","m")==="m", voice=store.get("voice","1")==="1", tones=store.get("tones","1")==="1", whole=false, rawImg=null;
-var D={}, info=null, me=null, trail=[], fuelLog=[], wp=null, img=null, imgGen=null, nav={}, tank=false;
+var dry=0, D={}, info=null, me=null, trail=[], fuelLog=[], wp=null, img=null, imgGen=null, nav={}, tank=false;
 let evt=0,dmg=0,feed=[],misses=0,lastGood=0,said={},cam=null,calc={state:"none"};
 
 /* ---------- data ---------- */
@@ -698,7 +698,7 @@ function idle(why){
   $("wTitle").textContent=why==="game"?"Ready for your next battle":"Waiting for the game";
   reset(); info=null;
 }
-function reset(){trail=[];fuelLog=[];wp=null;me=null;said={};cam=null;evt=0;dmg=0;feed=[];$("feed").replaceChildren()}
+function reset(){dry=0;trail=[];fuelLog=[];wp=null;me=null;said={};cam=null;evt=0;dmg=0;feed=[];$("feed").replaceChildren()}
 const num=(o,k)=>o&&typeof o[k]==="number"&&isFinite(o[k])?o[k]:null;
 
 function take(d){
@@ -749,22 +749,41 @@ function think(){
     nav.eta=tas>80?nav.d/(tas/3.6)/60:null;
   }
   if(me&&wp){nav.wd=dist(me,wp);nav.wb=brg(me,wp);nav.weta=tas>80&&!tank?nav.wd/(tas/3.6)/60:null}
-  // Fuel: burn is measured from your own tank over the last 90 s, so leaks and afterburner count.
+  /* Fuel. The minutes picked before a match are fuel / burn at 100% throttle, so that is the unit here too (BURN, kg per minute).
+     What the engines really burn is measured from the tank as well: it shows time left
+     at this burn, and the trip home uses it whenever it is higher than the menu's figure (leaks, thirsty engines).
+     Aircraft without a known rate fall back to the measured burn alone. */
   const f=num(D.st,"Mfuel, kg"); calc={fuel:f,state:"none",tas};
   if(f===null||tank) return;
+  const rate=BURN[typeId()]||0, thr=num(D.st,"throttle 1, %"), hot=thr!==null&&thr>100;
   const L=fuelLog[fuelLog.length-1];
-  if(L&&f>L.f+3) {fuelLog=[];delete said.bingo}
-  if(!L||D.t-L.t>900) fuelLog.push({t:D.t,f});
+  if(L&&f>L.f+3) {fuelLog=[];dry=0;said={}}                     // refuelled, or a new aircraft
+  else if(L&&L.f-f>60+(D.t-L.t)/1000*25) fuelLog=[];             // dropped tanks or dumped fuel: start measuring again
+  if(!L||D.t-L.t>900||!fuelLog.length) fuelLog.push({t:D.t,f,hot});
   while(fuelLog.length&&D.t-fuelLog[0].t>90000) fuelLog.shift();
   const F=fuelLog[0]; if(!F) return;
   const mins=(D.t-F.t)/60000, used=F.f-f;
-  calc.state="measuring"; calc.waited=mins;
-  if(mins<.33||used<2) return;
-  calc.burn=used/mins; calc.left=f/calc.burn;
-  if(!nav.home||nav.eta===null||nav.eta===undefined){calc.state="nohome";return}
-  calc.need=nav.eta+cfg.reserve; calc.spare=calc.left-calc.need;
-  calc.state=calc.left<nav.eta?"short":calc.spare<0?"bingo":calc.spare<3?"soon":"ok";
-  if(calc.state==="ok"&&calc.spare>5) said={};
+  calc.waited=mins; calc.hot=hot;
+  if(rate){
+    // measured over the current throttle setting only: on the burner, or off it
+    let k=fuelLog.length-1; while(k>0&&fuelLog[k-1].hot===hot&&D.t-fuelLog[k-1].t<(hot?15000:45000)) k--;
+    const S=fuelLog[k], m=(D.t-S.t)/60000, now=m>(hot?.08:.4)?(S.f-f)/m:0;
+    if(now&&!hot&&thr!==null) dry=now;
+    if(now>rate*1.25) calc.fast=f/now;
+    calc.burn=now||rate; calc.left=f/rate; calc.trip=f/Math.max(rate,dry);
+    // the trip home is flown without the burner, so a burner dash must not make it look shorter
+    if(nav.home&&nav.eta!==null&&tas>1000) nav.feta=nav.d/(1000/3.6)/60; else nav.feta=nav.eta;
+  }else{
+    calc.state="measuring";
+    if(mins<.33||used<2) return;
+    calc.burn=used/mins; calc.left=calc.trip=f/calc.burn; nav.feta=nav.eta;
+  }
+  if(!nav.home||nav.feta===null||nav.feta===undefined){calc.state="nohome";return}
+  calc.need=nav.feta+cfg.reserve; calc.spare=calc.trip-calc.need;
+  // on the burner the minutes run down several times faster, so warn earlier
+  const early=hot&&calc.fast?Math.min(8,3*calc.trip/calc.fast):3;
+  calc.state=calc.trip<nav.feta?"short":calc.spare<0?"bingo":calc.spare<early?"soon":"ok";
+  if(calc.state==="ok"&&calc.spare>early+2) said={};
   if(calc.state==="soon") say("soon",...twice("fuellow"));
   if(calc.state==="bingo") say("bingo",...twice("bingo"));
   if(calc.state==="short") say("short","warning",...twice("fuellow"));
@@ -880,14 +899,14 @@ function paint(){
     cls=t&&c<=2?"bad":t&&c<t?"warn":"";
     A=am!==null&&am>=0?`Ready rack ${am}`:"";
   }else{
-    const c=calc, top=Math.max(12,c.left?Math.min(c.left,60):0,(c.need||0)*1.3);
-    if(c.left) have=Math.min(1,c.left/top);
+    const c=calc, top=Math.max(12,c.trip||c.left?Math.min(c.trip||c.left,60):0,(c.need||0)*1.3);
+    if(c.left) have=Math.min(1,(c.trip||c.left)/top);
     if(c.need) need=Math.min(1,c.need/top);
     if(c.state==="none") head=me?"No fuel reading":"–", A=me?"This aircraft doesn't report fuel":"";
     if(c.state==="measuring"){head="Measuring fuel burn";A=`${Math.round(c.fuel)} kg aboard`;B=c.waited>1.4?"No burn seen":""}
-    if(c.state==="nohome"){head=`${mmss(c.left)} of fuel`;A=`${Math.round(c.fuel)} kg`;B=`${Math.round(c.burn)} kg/min`}
+    if(c.state==="nohome"){head=`${mmss(c.left)} of fuel`;A=`${Math.round(c.fuel)} kg`;B=c.fast?`${mmss(c.fast)} ${c.hot?"on burner":"at this burn"}`:`${Math.round(c.burn)} kg/min`}
     if("need" in c){
-      A=`Fuel ${mmss(c.left)}`; B=`Home and land ${mmss(c.need)}`;
+      A=`Fuel ${mmss(c.left)}`+(c.fast?`, ${mmss(c.fast)} ${c.hot?"on burner":"at this burn"}`:""); B=`Home and land ${mmss(c.need)}`;
       if(c.state==="ok") head=`${Math.floor(Math.min(c.spare,99))} min to spare`;
       if(c.state==="soon"){head=`${mmss(c.spare)} to spare`;cls="warn"}
       if(c.state==="bingo"){head="Turn home now";cls="bad"}
@@ -898,7 +917,7 @@ function paint(){
       if(g!==null){head=g>95?"Gear down":g<5?"Gear is up":"Gear moving";cls=g<50?"warn":"";if(fl!==null)B=`Flaps ${Math.round(fl)}%`}}
   }
   F.className=cls; set("fuelHead",head); set("ffA",A); set("ffB",B);
-  $("have").style.width=have*100+"%"; $("need").style.width=need*100+"%"; $("need").hidden=!need; minutes(!tank&&have?Math.max(12,Math.min(calc.left||0,60),(calc.need||0)*1.3):0);
+  $("have").style.width=have*100+"%"; $("need").style.width=need*100+"%"; $("need").hidden=!need; minutes(!tank&&have?Math.max(12,Math.min(calc.trip||calc.left||0,60),(calc.need||0)*1.3):0);
 
   const s=D.st, cells=[];
   const add=(l,v,hot)=>{if(v!==null&&v!==undefined)cells.push([l,v,hot])};
@@ -1159,6 +1178,8 @@ let cfg=(()=>{let c=null;try{c=JSON.parse(store.get("cfg","null"))}catch{}
 if(!NATIONS[cfg.nation]||!BYID[cfg.jet]) cfg.done=false;
 const save=()=>{const{done,...c}=cfg;store.set("cfg",JSON.stringify(c))};
 const fav=()=>BYID[cfg.jet]||BYID.f_15ex;
+const BURN={"f_15c_golden_eagle":153.6,"f_15ex":160.6,"f_16c_block_52_aesa":95.4,"f_35a":152.1,"fa_18e_block_2":162.7,"av_8b_plus":77.4,"f_14a_early":118.0,"f_14a_iriaf":118.0,"f_14b":136.8,"f_14d":136.8,"f_14d_vf_11":136.8,"f_15a":151.5,"f_15c_msip2":153.6,"f_15e":184.9,"f_16a_block_10":80.0,"f_16a_block_15_adf":80.0,"f_16c_block_50":76.8,"f_16xl":79.9,"f_20a":73.0,"fa_18a":133.2,"fa_18c_early":133.2,"fa_18c_late":133.4,"fa_18d_late":133.4,"a_10a_late":56.3,"a_10c":56.3,"a_7d":81.8,"a_7e":85.0,"a_7k":85.0,"ah_1z":20.0,"ah_64d":12.0,"ah_64e":12.0,"av_8b_na":77.4,"f_105d":126.0,"f_111a":92.0,"f_111f":129.6,"f_4c":155.5,"f_4e":164.7,"f_4j":166.2,"f_4s":165.8,"f_5a":33.6,"f_5c":33.6,"f_5e":51.8,"f_8e":84.9,"mh_60l_dap":12.0,"a_10a_early":56.3,"ah_1w":20.0,"ah_56a":16.6,"ah_64a":12.0,"ah_64a_greece_usa":12.0,"ah_64a_peten":12.0,"ah_6m":4.2,"b_52h":340.0,"f_100d":78.0,"f_101c":166.9,"f_102a_late":78.0,"f_104a":68.4,"f_104c":68.1,"f_106a_1972":126.0,"f11f_1_late":57.6,"f3h_2":75.0,"f4d_1":79.1,"f8u_2":84.9,"oh_58d":4.0,"rah_66":8.8,"yah_64":12.0,"mig_35":121.9,"su_30sm":209.9,"su_30sm2":225.9,"su_35s":225.9,"mig_29_9_12":117.3,"mig_29_9_13":117.3,"mig_29kr_9_41r":121.9,"mig_29m_9_15":120.0,"mig_29m2_egypt":121.9,"mig_29smt_9_19":109.3,"su_25sm3":101.8,"su_27":209.9,"su_27sm":215.9,"su_30mk2v_venezuela":209.9,"su_33":209.9,"su_34":215.9,"ka_52":17.2,"mi_28n":16.1,"mi_28nm":17.6,"mi_8amtsh_vn":17.6,"mig_21_smt":67.2,"mig_21_bis":70.7,"mig_23m":116.5,"mig_23ml":115.8,"mig_23mld":115.8,"mig_25pd":329.7,"mig_27k":116.5,"mig_27m":116.5,"su_17m2":93.8,"su_17m4":93.8,"su_22m3":115.9,"su_22m4_iriaf":93.8,"su_24m":187.6,"su_25_558arz":98.3,"su_25t":102.4,"su_25tm":102.4,"j_22m1a":62.0,"ka_29":17.6,"ka_50":16.1,"mi_8amtsh":16.1,"mig_17":39.7,"mig_17_cuba":39.7,"mig_19pt":77.9,"mig_21_f13":58.6,"mig_21_pfm":59.5,"mig_21_s":65.6,"su_15tm":134.4,"su_25":98.3,"su_25k":98.3,"su_7b":116.3,"su_7bkl":116.3,"su_7bmk":116.3,"yak_28b":117.2,"yak_38":117.0,"yak_38m":130.1,"f_35a_japan":152.1,"su_30mkm":209.9,"f_15j":151.5,"f_15j_kai":153.6,"f_16a_block_15_ocu_thailand":80.0,"f_16aj":80.0,"f_16bm_indonesia":80.0,"f_2a":76.8,"f_2a_adtw":76.8,"f_4ej_kai":164.7,"f_5th_thailand":51.8,"fa_18d_late_malaysia":133.4,"saab_jas39c_thailand":75.7,"mig_29n":106.7,"a_7e_thailand":85.0,"ah_64d_japan":12.0,"ah_64d_lightweight_japan":12.0,"ah_64e_indonesia":12.0,"f_4ej_adtw":164.7,"f_4ej":164.7,"f_5a_thailand":33.6,"f_5e_fcu_thailand":51.8,"f_5t_thailand":51.8,"f1":73.0,"f_104j":68.1,"t2":73.0,"t2_early":73.0,"f_35a_finland":152.1,"saab_jas39e":81.8,"f_16am_block_20_mlu_norway":80.0,"fa_18c_finland":133.4,"fa_18c_mlu_2_finland":133.4,"saab_ja37d":90.6,"saab_ja37di":90.6,"saab_ja37di_f21":90.6,"saab_jas39_pre_serie":75.7,"saab_jas39a":75.7,"saab_jas39c":75.7,"saab_jas39d":75.7,"ahs":12.0,"saab_aj37":88.1,"saab_ajs37":88.1,"saab_ajs37_early":88.1,"f_5ag_norway":33.6,"saab_j35d":101.4,"saab_j35j":96.6,"saab_ja37":90.6,"mig_21_bis_finland":70.7,"saab_f35_wdns":96.6,"saab_j35xs":96.6,"saab_a32a":59.3,"saab_a32a_red_adam":59.3,"saab_j29f":51.8,"saab_j32b":81.9,"saab_j35a":81.4,"mi_28a_sweden":16.1};
+const typeId=()=>{const t=D.ind&&D.ind.type;return typeof t==="string"?t.toLowerCase().replace(/^.*\//,"").replace(/-/g,"_"):""};
 const flying=()=>{const t=D.ind&&D.ind.type;return typeof t==="string"?BYID[t.toLowerCase().replace(/^.*\//,"").replace(/-/g,"_")]||null:null};
 const iconShape=()=>(cfg.icon==="fly"&&flying()||fav()).shape;
 let ACC=ACCENTS.amber;
