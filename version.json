@@ -1,10 +1,10 @@
 {
-  "version": "1.2.0",
-  "sha256": "dc9ed20dd20c5f2e5ae3b777aeee15ab15665401b3a661299534508776cd1d38",
+  "version": "1.3.0",
+  "sha256": "67b9666dc35f018cc2581414474d9b5643893831c48a562f5794015c2cb5639d",
   "notes": [
-    "3D replays of your matches, with every missile, bomb and kill",
-    "A coach that compares you with the top scorers in your own matches and sets you a goal",
-    "Debrief after each match, and a logbook of everything you've flown",
-    "Your kills show in gold, and the screen reacts to kills, damage and high G (Settings, Map, Screen effects)"
+    "Logbook shows arcade or realistic, with filters for rules, battle type and aircraft",
+    "New coach that checks what really worked for every pilot in your matches, and can show you the moment in the replay",
+    "Friends tab: swap codes and compare yourselves",
+    "Your goal stays on screen during the match, and any match can be saved as a picture"
   ]
 }

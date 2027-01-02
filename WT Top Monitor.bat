@@ -182,7 +182,7 @@ while (Test-Path -LiteralPath `$flag) {
   if ($env:WT_TEST_APP) { Start-Process $exe -ArgumentList $a.Replace('-WindowStyle Hidden ', '') } else { Start-Process $exe -ArgumentList $a -WindowStyle Hidden }
 }
 # ---- Updates. Nothing is downloaded until the person clicks Update now. ----
-$version = '1.2.0'
+$version = '1.3.0'
 $repo    = 'RedFox50/warthunder-monitor'
 $source  = if ($env:WT_TEST_UPDATE) { $env:WT_TEST_UPDATE } elseif ($repo) { "https://raw.githubusercontent.com/$repo/HEAD/" } else { '' }
 $latest  = $null
@@ -647,7 +647,7 @@ input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px}
 #book{position:absolute;inset:0;z-index:7;background:#070a0a;display:flex;flex-direction:column;animation:paneIn .4s cubic-bezier(.16,1,.3,1)}
 #bTop{display:flex;align-items:center;gap:8px;padding:3.2vh 4.6vw 0}#bTabs{display:flex;gap:6px}
 #bTop button{font-size:clamp(16px,1.15vw,23px);padding:.45em .95em}#bTabs button[aria-pressed=true]{background:#e9eee6;color:#070a0a;border-color:#e9eee6}#bTabs button[aria-pressed=false]{color:#bccac3}
-#bProg{margin-left:auto;font-size:clamp(15px,1vw,20px);color:var(--dim)}#bMsg{position:absolute;left:4.6vw;bottom:2vh;font-size:clamp(16px,1.1vw,22px);color:var(--warn)}
+#bProg{margin-left:auto;font-size:clamp(15px,1vw,20px);color:var(--dim)}#bMsg{position:absolute;left:4.6vw;bottom:2vh;z-index:2;font-size:clamp(16px,1.1vw,22px);color:var(--warn);padding:.5em .9em;border-radius:4px;background:#1a211f}#bMsg:empty{display:none}
 #bBody{flex:1;min-height:0;overflow:auto;padding:3vh 4.6vw 5vh;scrollbar-color:#30413e transparent}
 #book h1{font:italic 800 clamp(34px,4vw,84px)/.95 "Barlow Semi Condensed",Bahnschrift,sans-serif;letter-spacing:-.015em}
 #book h2{margin:1.6em 0 .7em}#book .side2>h2:first-child{margin-top:0}
@@ -663,13 +663,21 @@ input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px}
 .gl{border-radius:8px;background:#101716;padding:1em 1.2em;margin-bottom:12px;font-size:clamp(16px,1.12vw,23px);line-height:1.4}.gl b{display:block;font-size:1.18em;font-weight:600;margin-bottom:.15em}.gl span{color:#bccac3}.gl.ok b{color:var(--ok)}.gl.no b{color:var(--warn)}.gl button{display:block}
 #book .foot{display:flex;gap:18px;align-items:center;margin-top:3.4vh}
 .ctop{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}.seg{display:flex;gap:4px}.seg button[aria-pressed=true]{background:#e9eee6;color:#070a0a;border-color:#e9eee6}
-#bCoach .two{margin-top:3.4vh}.ct{display:grid;grid-template-columns:auto 1fr;gap:.2em 1em;border-radius:8px;background:#101716;padding:1.1em 1.3em;margin-bottom:12px;font-size:clamp(16px,1.15vw,23px);line-height:1.42}.ct em{font:italic 800 clamp(30px,2.8vw,58px)/.9 "Barlow Semi Condensed",sans-serif;color:#4b625d}.ct.on em{color:var(--accent)}.ct h3{font-size:1.28em;font-weight:600;margin-bottom:.15em}.ct p{color:#bccac3}.ct .aim{color:var(--text);margin-top:.45em;font-weight:600}.ct>button,.ct>small{grid-column:2;justify-self:start;margin-top:.6em}.ct>small{color:var(--accent);font-size:.9em;font-weight:600}
+#bCoach .two{margin-top:3.4vh}.ct{display:grid;grid-template-columns:auto 1fr;gap:.2em 1em;border-radius:8px;background:#101716;padding:1.1em 1.3em;margin-bottom:12px;font-size:clamp(16px,1.15vw,23px);line-height:1.42}.ct em{min-width:.62em;font:italic 800 clamp(30px,2.8vw,58px)/.9 "Barlow Semi Condensed",sans-serif;color:#4b625d}.ct.on em{color:var(--accent)}.ct h3{font-size:1.28em;font-weight:600;margin-bottom:.15em}.ct p{color:#bccac3}.ct .aim{color:var(--text);margin-top:.45em;font-weight:600}.ct>button,.ct>small{grid-column:2;justify-self:start;margin-top:.6em}.ct>small{color:var(--accent);font-size:.9em;font-weight:600}
 .bands>div{display:grid;grid-template-columns:6.4em 1fr 2.9em 4.6em;align-items:center;gap:.7em;font-size:clamp(15px,1.08vw,22px);padding:.28em 0;color:#bccac3}.bb{height:.62em;background:#151e1c;border-radius:3px;overflow:hidden}.bb i{display:block;height:100%;background:#4f6a63;border-radius:3px}.best .bb i{background:var(--accent)}.bands b{font-weight:600;color:var(--text);text-align:right}.bands small{color:var(--dim);font-size:.86em}
 .cmp{display:grid;grid-template-columns:1fr auto auto;gap:.45em 1.8em;font-size:clamp(16px,1.12vw,23px);color:#a5b4ae}.cmp>*{text-align:right}.cmp>:nth-child(3n+1){text-align:left}.cmp b{font-weight:600;color:var(--text)}
 .rows{display:grid}.rw{display:grid;grid-template-columns:8.6em minmax(0,1.3fr) minmax(0,1fr) 4.6em 5.2em 4.4em;gap:.8em;text-align:left;align-items:baseline;background:none;border:0;border-bottom:1px solid #18211f;border-radius:0;padding:.6em .5em;font-size:clamp(16px,1.12vw,23px)}.rw .w,.rw .j,.rw .d{color:#a5b4ae}.rw b{font-weight:600}.rw b,.rw .j{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rw .k{color:var(--gold)}.rw .success{color:var(--ok)}.rw .fail{color:#ff7a5c}
 .jt{display:grid;grid-template-columns:clamp(54px,4.6vw,96px) 1fr;gap:1.1em;align-items:center;margin-bottom:1.5vh;font-size:clamp(16px,1.1vw,22px)}.jt b{display:block;font-size:1.25em;font-weight:600}.jt span{color:#a5b4ae}.jt .ac{width:100%}
 .row2{display:flex;gap:10px;margin-top:2.4vh}.row2 input{flex:1;max-width:36em;font:inherit;font-size:clamp(16px,1.1vw,22px);color:var(--text);background:#101716;border:1px solid #30413e;border-radius:4px;padding:.5em .8em}
 #wGoal{display:flex;align-items:baseline;gap:.8em;font-size:clamp(16px,1.2vw,25px);color:#d6ded6;margin-top:1.2vh}#wGoal b{color:var(--accent);font-weight:600}#wGoal[hidden]{display:none}
+#lGoal{position:absolute;left:44px;top:88px;z-index:3;display:flex;flex-direction:column;gap:.1em;max-width:22em;padding:.5em .8em;border-radius:4px;background:rgba(7,10,10,.72);border-left:3px solid var(--accent);font-size:clamp(15px,1.05vw,22px);line-height:1.3;color:#d6ded6;pointer-events:none}#lGoal[hidden]{display:none}#lGoal b{font-weight:600;color:#a5b4ae}#lGoal.ok{border-color:var(--ok)}#lGoal.ok b{color:var(--ok)}#lGoal.low b{color:var(--accent)}
+.flt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:2.2vh}.flt button,.ctop .seg button{font-size:clamp(15px,1.05vw,21px)}#book .flt .seg button[aria-pressed=false],#book .ctop .seg button[aria-pressed=false]{color:#bccac3}.flt select{font:inherit;font-size:clamp(15px,1.05vw,21px);color:var(--text);background:#101716;border:1px solid #30413e;border-radius:4px;padding:.4em .7em}
+.rw .pl{min-width:0}.rw .pl b{display:block}.rw .pl small{color:#8a9b94;font-size:.82em}
+.prf{display:grid;gap:.3em;margin:.7em 0 .2em}.prf>span{color:#8a9b94;font-size:.9em}.prf>div{display:grid;grid-template-columns:8.6em 1fr 2.9em;gap:.8em;align-items:center}.prf>div>span{color:#bccac3}.prf b{font-weight:600;text-align:right}.prf .bb i{background:#7fc9a9}.prf .me .bb i{background:#ff7a5c}
+.cb{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:.5em .8em;margin-top:.7em}.cb small{color:var(--accent);font-size:.95em;font-weight:600}.cb span{color:#8a9b94;font-size:.9em}
+.bands .bb{position:relative;overflow:visible}.bands .bb u{position:absolute;top:-.22em;bottom:-.22em;width:3px;margin-left:-1px;background:#e9eee6;border-radius:1px}
+.hab{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(4.4em,auto)) minmax(70px,.8fr);gap:.5em 1.2em;align-items:center;font-size:clamp(16px,1.1vw,22px);color:#a5b4ae}.hab>*{text-align:right}.hab>:nth-child(5n+1){text-align:left;color:#d6ded6}.hab b{font-weight:600;color:var(--text)}.hab b.ok{color:var(--ok)}.hab b.no{color:#ff7a5c}.hab svg{display:block;width:100%;height:1.7em;overflow:visible}.hab polyline{fill:none;stroke:#5f7a73;stroke-width:1.8;stroke-linejoin:round}.hab circle{fill:#e9eee6}
+#book .pal .go{font-size:clamp(16px,1.15vw,23px)}.ptw{overflow-x:auto;margin-top:2.6vh}.pt{display:grid;align-items:baseline;font-size:clamp(17px,1.25vw,26px);max-width:88em}.pt>*{padding:.5em .6em;border-bottom:1px solid #18211f;min-width:0}.pt>span:first-child,.pt .ph{align-self:stretch}.pt .ph{text-align:right}.ph b{display:block;font-size:1.2em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ph small{display:block;color:#8a9b94;font-size:.74em}#book .ph button.txt{font-size:.74em;padding:0;color:#8a9b94}.pt>span{color:#a5b4ae}.pt .pv{text-align:right;color:var(--text);font-weight:600}.pt .pv.top{color:var(--gold)}
 /* replay */
 #rep{position:absolute;inset:0;z-index:9;background:#05080a;overflow:hidden;user-select:none}#rep canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#r2D{cursor:grab}#r2D:active{cursor:grabbing}
 #rHd{position:absolute;left:2.4vw;top:3vh;pointer-events:none;text-shadow:0 0 12px #000}#rName{font:italic 800 clamp(26px,2.6vw,54px)/1 "Barlow Semi Condensed",Bahnschrift,sans-serif}#rSub,#rRead{font-size:clamp(15px,1.1vw,22px);color:#bccac3;white-space:pre}
@@ -698,6 +706,7 @@ input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px}
 <body>
 <div id="app">
   <div id="mapbox">
+    <div id="lGoal" hidden></div>
     <canvas id="map"></canvas>
     <div id="shade"></div>
     <div id="tools">
@@ -745,7 +754,7 @@ input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px}
 </div>
 <div id="setup" hidden></div>
 <div id="fx"><div id="fxK"></div></div>
-<div id="book" hidden><div id="bTop"><div id="bTabs"><button data-t="last">Last match</button><button data-t="coach">Coach</button><button data-t="log">Logbook</button></div><span id="bProg"></span><button id="bClose">Close</button></div><div id="bBody"></div><div id="bMsg" role="status"></div></div>
+<div id="book" hidden><div id="bTop"><div id="bTabs"><button data-t="last">Last match</button><button data-t="coach">Coach</button><button data-t="log">Logbook</button><button data-t="pals">Friends</button></div><span id="bProg"></span><button id="bClose">Close</button></div><div id="bBody"></div><div id="bMsg" role="status"></div></div>
 <div id="rep" hidden><canvas id="rGL"></canvas><canvas id="r2D"></canvas><div id="rHd"><div id="rName"></div><div id="rSub"></div></div><button id="rClose">Close</button>
   <div id="rList"><button id="rOnly">Only mine</button><div id="rEv"></div></div>
   <div id="rBar"><div id="rTrack"><div id="rFill"></div><div id="rTicks"></div><div id="rHead"></div></div><div id="rCtl"><button id="rPlay">Pause</button><button id="rNext">Next highlight</button><span id="rTime"></span><div class="seg" id="rSpd"></div><div class="seg" id="rCam"></div><button id="rNames">Names</button><span id="rRead"></span></div></div></div>
@@ -777,7 +786,7 @@ function readReplay(u8,unzstd){
   const cstr=(o,n)=>{let e=o;while(e<o+n&&u8[e])e++;return td.decode(u8.subarray(o,e))};
   if(dv.getUint32(0,true)!==0x1000ACE5) throw new Error("This isn't a War Thunder replay");
   const fmt=dv.getUint32(4,true), resOff=dv.getUint32(684,true), setLen=Math.max(0,dv.getInt32(748,true));
-  const R={fmt,level:cstr(8,128),mission:cstr(396,128),loc:cstr(780,128),start:dv.getUint32(908,true),slot:dv.getInt32(932,true),units:[],shots:[],kills:[],hits:[],players:{},spawn:{},me:null,stats:{},bad:0};
+  const R={fmt,diff:u8[688]&15,path:cstr(136,200),level:cstr(8,128),mission:cstr(396,128),loc:cstr(780,128),start:dv.getUint32(908,true),slot:dv.getInt32(932,true),units:[],shots:[],kills:[],hits:[],players:{},spawn:{},me:null,stats:{},bad:0};
   const body=u8.subarray(1234+setLen,resOff>=1234?resOff:u8.length), s=unzstd(body);
 
   /* bits: most significant first inside a byte; numbers are little-endian bytes that may start at any bit */
@@ -978,6 +987,12 @@ function measure(M){
     const b=T&&st(T,t0),d=b?to(a.x,b.x):null,c8=st(me,t0+10),b8=T&&st(T,t0+10);
     shots.push({life:s.own,slot:me.slot,t:t0,hit:!!kill,range:d?len(d):null,alt:a.x[2],spd:len(a.v),aspect:d?ang(b.v,[-d[0],-d[1],-d[2]]):null,tAlt:b?b.x[2]:null,crank:c8&&b8?ang(c8.v,to(c8.x,b8.x)):null,fly:s.end-t0});
   }
+  /* Missiles that got within 2 km of someone: how was that pilot flying 4 seconds before, and did it hit? */
+  const near=[];
+  for(const s of M.shots){if(s.k!=="aam"||s.own<0||s.stop||s.p.length<4)continue;const sh=M.lives[s.own],K=s.hitOn&&s.hitOn.v&&s.hitOn.v.kind===0?s.hitOn.v:null,a0=s.p[0][0],a1=s.p[s.p.length-1][0];let best=null;
+    for(const {u,i} of planes){if(u.army===sh.army||u.slot<0||(K&&u!==K)||u.p[0][0]>a1||u.p[u.p.length-1][0]<a0)continue;let m=1e9,tm=0;for(const q of s.p){if(q[0]<u.p[0][0]||q[0]>u.p[u.p.length-1][0]+.6)continue;const a=M.posAt(u.p,q[0]),d=Math.hypot(a[0]-q[1],a[1]-q[2],a[2]-q[3]);if(d<m){m=d;tm=q[0]}}if(m<1e9&&(!best||m<best.m))best={m,tm,u,i}}
+    if(!best||(!K&&best.m>2000)||best.tm-a0<5)continue;const t=best.tm-4,z=st(best.u,t),q=M.posAt(s.p,t);if(!z||!q)continue;
+    near.push({slot:best.u.slot,me:M.own(best.u),t:best.tm,hit:!!K,off:ang(z.v,[q[0]-z.x[1],q[1]-z.x[2],q[2]-z.x[3]]),fl:(flares[best.i]||[]).some(x=>x>best.tm-8&&x<best.tm)})}
   const pilots={};
   for(const {u,i} of planes){if(u.slot<0)continue;const P=pilots[u.slot]||(pilots[u.slot]={slot:u.slot,army:u.army,me:u.slot===M.me,lives:[]});const end=u.died?u.died.t:u.p[u.p.length-1][0],sh=shots.filter(s=>s.life===i);
     const L={t0:u.p[0][0],len:end-u.p[0][0],kills:M.kills.filter(k=>k.ok&&k.by===u.slot&&k.v&&k.v.kind===0&&k.v.army!==u.army&&k.t>=u.p[0][0]&&k.t<=end+25).length,shots:sh,first:sh.length?sh[0].t-u.p[0][0]:null,model:u.model};
@@ -987,7 +1002,7 @@ function measure(M){
         L.death={t:k.t,w:k.w,self:k.by<0||k.by===u.slot,alt:a.x[2],spd:len(a.v),turn,range:at&&mine?V(at.x,mine.x):null,flew:w?w.end-w.p[0][0]:null,nose:w&&b5?ang(b5.v,[w.p[Math.max(0,w.p.length-1)][1]-b5.x[1],0,0]):null,
           flares:(flares[i]||[]).filter(t=>t>k.t-7&&t<k.t).length,since:sh.length?k.t-sh[sh.length-1].t:null,up:at&&mine?at.x[2]-mine.x[2]:null,off:(()=>{const z=st(u,k.t-2);if(!z||!w)return null;const q=w.p.reduce((m,p)=>Math.abs(p[0]-k.t+2)<Math.abs(m[0]-k.t+2)?p:m);return ang(z.v,to(z.x,q))})(),kd:k.K?k.K.p.length&&M.posAt(k.K.p,k.t)?Math.hypot(...M.posAt(k.K.p,k.t).map((q,j)=>q-a.x[j+1])):null:null}}}
     P.lives.push(L)}
-  return Object.values(pilots);
+  const out=Object.values(pilots);out.near=near;return out;
 }
 
 /* Runs in the background: reads one replay, and sends back a short summary and, when asked, everything the 3D view needs. */
@@ -995,18 +1010,26 @@ const PLACE=l=>{let s=(/location\/([a-z0-9_]+)/i.exec(l)||/;([a-z0-9_]+)\/name/i
 function summary(M,f){
   const R=M.R,id=(R.players[M.me]||{}).id,row=((M.res||{k:[]}).k.find(b=>b.n==="player"&&b.v.userId===id)||{v:{}}).v,kd=k=>k.v?k.v.kind:-1,cnt={};
   for(const u of M.mine)if(u.kind===0)cnt[u.model]=(cnt[u.model]||0)+(u.p.length||1);
-  const air=/BfD|missions\/air_/i.test(R.loc), pil=measure(M), mine=pil.find(p=>p.me), N=(x,d=0)=>x==null||!isFinite(x)?null:+(+x).toFixed(d);
+  const mode=/\/tanks\//i.test(R.path)?"ground":/\/ships\//i.test(R.path)?"naval":/\/planes\//i.test(R.path)||/BfD|missions\/air_/i.test(R.loc)?"air":"ground", rules={0:"arcade",5:"realistic",10:"sim"}[R.diff]||null;
+  // practice: hardly any real players besides you
+  const bots=new Set(((M.res||{k:[]}).k||[]).filter(b=>b.n==="player"&&(b.v.isBot||/^184467440737/.test(b.v.userId))).map(b=>b.v.userId)),hum=Object.values(R.players).filter(p=>p&&p.name&&!bots.has(p.id)).length,pr=hum<=3;
+  const pil=measure(M), mine=pil.find(p=>p.me), N=(x,d=0)=>x==null||!isFinite(x)?null:+(+x).toFixed(d);
   let top=0,hi=0,fly=0;for(const u of M.mine){if(u.kind!==0)continue;const p=u.p;if(p.length)fly+=p[p.length-1][0]-p[0][0];for(let i=2;i<p.length-2;i+=2){const a=p[i-2],b=p[i+2],d=b[0]-a[0];if(d>.5&&d<2)top=Math.max(top,Math.hypot(b[1]-a[1],b[2]-a[2],b[3]-a[3])/d);hi=Math.max(hi,p[i][2])}}
-  const LF=l=>({n:N(l.len),k:l.kills,f:N(l.first),a:N(l.alt),d:l.death?{w:l.death.w,s:l.death.self?1:0,a:N(l.death.alt),v:N(l.death.spd*3.6),u:N(l.death.turn),r:N(l.death.range),fl:l.death.flares,i:N(l.death.since),up:N(l.death.up),o:N(l.death.off)}:null,s:l.shots.map(s=>[s.hit?1:0,N(s.range),N(s.alt),N(s.spd*3.6),N(s.crank)])});
-  const best=pil.filter(p=>!p.me&&M.name(p.slot)).map(p=>({p,k:p.lives.reduce((a,l)=>a+l.kills,0)})).filter(o=>o.k>=(air?2:6)).sort((a,b)=>b.k-a.k).slice(0,5);
+  const LF=l=>({n:N(l.len),k:l.kills,f:N(l.first),a:N(l.alt),d:l.death?{t:N(l.death.t,1),w:l.death.w,s:l.death.self?1:0,a:N(l.death.alt),v:N(l.death.spd*3.6),u:N(l.death.turn),r:N(l.death.range),fl:l.death.flares,i:N(l.death.since),up:N(l.death.up),o:N(l.death.off)}:null,s:l.shots.map(s=>[s.hit?1:0,N(s.range),N(s.alt),N(s.spd*3.6),N(s.crank),N(s.t,1)])});
+  const md=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length>1?a[a.length>>1]:null}, rest=pil.filter(p=>!p.me&&M.name(p.slot)&&!bots.has((R.players[p.slot]||{}).id));
+  // everyone else, without names: kills, lost, average height, turn after shooting, distance of the shots
+  const e=rest.flatMap(p=>p.lives).slice(0,160).map(l=>[l.kills,l.death?1:0,N(l.alt),N(md(l.shots.map(s=>s.crank))),N(md(l.shots.map(s=>s.range)))]);
+  const BI=o=>o<45?0:o<75?1:o<120?2:3,q={o:[0,1,2,3].map(()=>[0,0]),f:[[0,0],[0,0]],b:[0,1,2,3,4].map(()=>[0,0]),me:[]},RB=r=>r<5e3?0:r<12e3?1:r<2e4?2:r<35e3?3:4,rs=new Set(rest.map(p=>p.slot));
+  for(const n of pil.near){if(n.me){q.me.push([N(n.t,1),N(n.off),n.hit?1:0]);continue}if(!rs.has(n.slot))continue;for(const c of[q.o[BI(n.off)],q.f[n.fl?1:0]]){c[0]++;if(n.hit)c[1]++}}
+  for(const p of rest)for(const l of p.lives)for(const s of l.shots)if(s.range!=null){const c=q.b[RB(s.range)];c[0]++;if(s.hit)c[1]++}
   // touchdown: wheels-height track goes level after a descent, slow, and then stops
   let land=null;for(const u of M.mine){const p=u.p;if(u.kind!==0||u.died||p.length<60)continue;let off=false;for(let i=8;i<p.length-16;i++){const v=Math.hypot(p[i+4][1]-p[i-4][1],p[i+4][3]-p[i-4][3])/(p[i+4][0]-p[i-4][0]);if(p[i][2]-p[0][2]>120||v>150)off=true;
       if(off&&v<110&&v>25){let fl=true;for(let k=1;k<14;k++)if(Math.abs(p[i+k][2]-p[i][2])>1.6){fl=false;break}const s=(p[i][2]-p[i-4][2])/(p[i][0]-p[i-4][0]);if(fl&&s<-.15){const sink=-s;land={t:p[i][0],sink:N(sink,1),v:N(v*3.6),score:Math.round(Math.max(0,Math.min(100,104-Math.max(0,sink-.6)*17-Math.max(0,v*3.6-300)*.12)))};off=false}}}}
   const kills=M.kills.filter(k=>k.ok&&k.me),KV=k=>({t:N(k.t,1),m:k.vM,w:k.w,a:k.v&&k.v.slot>=0?0:1,g:kd(k)===0?0:1,n:M.name(k.vs)});
-  return {f,v:2,at:R.start*1000,len:N(R.end),place:PLACE(R.loc),level:R.level,mode:air?"air":"ground",jet:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"",name:M.name(M.me),won:(M.res&&M.res.v.status)||"",
+  return {f,v:3,at:R.start*1000,len:N(R.end),place:PLACE(R.loc),level:R.level,mode,rules,pr,e,q,jet:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||"",name:M.name(M.me),won:(M.res&&M.res.v.status)||"",
     kills:kills.filter(k=>kd(k)===0).map(KV),stops:M.stops.filter(k=>k.me).length,ground:kills.filter(k=>kd(k)>0).length,deaths:M.kills.filter(k=>k.ok&&k.dead).map(k=>({t:N(k.t,1),m:k.byM,w:k.w,n:M.name(k.by)})),
     score:row.score??null,assists:row.assists??null,evades:row.missileEvades??null,fly:N(fly),top:N(top*3.6),hi:N(hi),land,
-    c:mine?{me:mine.lives.map(LF),top:best.map(o=>({k:o.k,l:o.p.lives.map(LF)}))}:null};
+    c:mine?{me:mine.lives.map(LF)}:null};
 }
 function view(M){
   const fl=(p,w)=>{const a=new Float32Array(p.length*w);p.forEach((s,i)=>{for(let k=0;k<w;k++)a[i*w+k]=s[k]});return a};
@@ -1064,7 +1087,7 @@ function idle(why){
   $("wTitle").textContent=why==="game"?"Ready for your next battle":"Waiting for the game";
   reset(); info=null;
 }
-function reset(){dry=0;hudSeen=false;trail=[];fuelLog=[];wp=null;me=null;said={};cam=null;evt=0;dmg=0;feed=[];$("feed").replaceChildren()}
+function reset(){dry=0;hudSeen=false;book.newMatch();trail=[];fuelLog=[];wp=null;me=null;said={};cam=null;evt=0;dmg=0;feed=[];$("feed").replaceChildren()}
 const num=(o,k)=>o&&typeof o[k]==="number"&&isFinite(o[k])?o[k]:null;
 
 function take(d){
@@ -1198,7 +1221,7 @@ function hold(k){                 // one continuous warning at a time
   if(k){const n=node(bufs[k],true);if(n) looping={k,n}}
 }
 function alarms(st){
-  fx.load(st);
+  fx.load(st);book.paintLive(st);
   if(!info||tank||!me||!st||!$("setup").hidden){hold(null);return}
   const g=num(st,"Ny"),L=gLimit(),p=L&&g!==null?g/L:0;
   const ias=num(st,"IAS, km/h"),h=num(st,"H, m"),vy=num(st,"Vy, m/s"),gear=num(st,"gear, %"),u=flying();
@@ -1536,7 +1559,7 @@ const PACKS={
 const ACCENTS={amber:"#f4b63f",ice:"#6cc8f2",lime:"#b6dc4b",pink:"#f58fc0",white:"#f3f6ec"};
 const KINDS={f:"Fighters",a:"Attackers",b:"Bombers",h:"Helicopters"}, KIND1={f:"Fighter",a:"Attacker",b:"Bomber",h:"Helicopter"};
 const ROMAN={6:"VI",7:"VII",8:"VIII",9:"IX"};
-const DEFAULTS={nation:null,jet:null,call:"",accent:"amber",pack:null,vol:80,voice:true,tones:true,gear:true,units:"m",reserve:3,map:"night",zoom:"normal",rings:true,trail:true,grid:true,log:true,icon:"fav",size:"m",look:"detailed",perf:"auto",intro:"flight",fx:"full",debrief:true,coach:true};
+const DEFAULTS={nation:null,jet:null,call:"",accent:"amber",pack:null,vol:80,voice:true,tones:true,gear:true,units:"m",reserve:3,map:"night",zoom:"normal",rings:true,trail:true,grid:true,log:true,icon:"fav",size:"m",look:"detailed",perf:"auto",intro:"flight",fx:"full",debrief:true,coach:true,liveGoal:true};
 const unit=a=>({id:a[0],name:a[1],full:a[2],rank:a[3],kind:a[4],shape:a[5],crit:a[6]*1000,empty:a[7],from:a[8]||""});
 const BYID={}; for(const n in JETS) for(const a of JETS[n]) if(!(a[0] in BYID)) BYID[a[0]]={...unit(a),nation:n};
 let cfg=(()=>{let c=null;try{c=JSON.parse(store.get("cfg","null"))}catch{}
@@ -1666,7 +1689,7 @@ function personal(back){
       snd=set("Cockpit sounds",el("div",{class:"packs"},...Object.entries(PACKS).map(([k,P])=>el("div",{},el("button",{class:"pk","aria-pressed":pressed(cfg.pack===k),onclick:()=>{cfg.pack=k;upd()}},P.name,el("small",{},P.note)),el("button",{class:"hear","aria-label":"Hear "+P.name,onclick:()=>playAll(k)},"Hear it")))),
         row("Volume",vol),tick("voice","Fuel calls"),tick("tones","High-G warning"),tick("gear","Gear-up warning")),
       map=set("Map",row("Brightness",seg("map",{night:"Night",dim:"Dim",day:"Day"})),row("Zoom",seg("zoom",{close:"Close",normal:"Normal",wide:"Wide"})),tick("rings","Range rings"),tick("trail","Flight trail"),tick("grid","Grid squares"),tick("log","Battle log"),row("Screen effects",seg("fx",{full:"Full",subtle:"Subtle",off:"Off"})),row("Performance",seg("perf",{auto:"Auto",full:"Full",light:"Light"}))),
-      fly=set("Flying",row("Units",seg("units",{m:"Metric",i:"Feet and knots"})),row("Landing fuel to keep back",seg("reserve",{1:"1 min",3:"3 min",5:"5 min",8:"8 min"})),tick("debrief","Debrief after each match"),tick("coach","Coach\u2019s goal on the loading screen"));
+      fly=set("Flying",row("Units",seg("units",{m:"Metric",i:"Feet and knots"})),row("Landing fuel to keep back",seg("reserve",{1:"1 min",3:"3 min",5:"5 min",8:"8 min"})),tick("debrief","Debrief after each match"),tick("coach","Coach\u2019s goal on the loading screen"),tick("liveGoal","Coach\u2019s goal during the match"));
     f.replaceChildren(el("div",{},you,map),el("div",{},snd,fly));
     f.scrollTop=top};
   const cv2=el("canvas"),note=el("p"); note.textContent=`${fav().full}, ${NATIONS[cfg.nation].name}. `;
@@ -2082,10 +2105,10 @@ const replay=(()=>{
     $("rTicks").replaceChildren(...evs.map(k=>{const e=el("i",{class:k.me?"me":k.dead?"dead":""});e.style.left=(k.t-t0)/(t1-t0)*100+"%";return e}));tickKey="";
   }
   function seek(t){T=Math.max(t0,Math.min(t1,t));cut=null;lastEye=null;if(!play&&T<t1)play=true;ui()}
-  function open(view,sum,map){
+  function open(view,sum,map,from){
     if(!init()) return false; load(view,sum,map); R.hidden=false; rate="auto";camM="auto";names=true;only=false;
-    $("rName").textContent=sum.place;$("rSub").textContent=[sum.mode==="air"?"Air battle":"Ground battle",new Date(sum.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+new Date(sum.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})].join(", ");
-    ui(); cancelAnimationFrame(raf); last=0; raf=requestAnimationFrame(frame); $("rPlay").focus(); return true}
+    $("rName").textContent=sum.place;$("rSub").textContent=[kindOf(sum),new Date(sum.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+new Date(sum.at).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})].join(", ");
+    ui(); cancelAnimationFrame(raf); last=0; raf=requestAnimationFrame(frame); if(from!=null)seek(Math.max(t0,from-9)); $("rPlay").focus(); return true}
   function close(){cancelAnimationFrame(raf);raf=0;V=null;R.hidden=true}
   const bar=$("rTrack");let sc=false;const sk=e=>{const r=bar.getBoundingClientRect();T=t0+(t1-t0)*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));cut=null;lastEye=null};
   bar.onpointerdown=e=>{sc=true;bar.setPointerCapture(e.pointerId);sk(e)};bar.onpointermove=e=>{if(sc)sk(e)};bar.onpointerup=()=>{sc=false;ui()};
@@ -2107,72 +2130,96 @@ const reader=(()=>{let w=null,n=0;const wait={};const make=()=>{w=new Worker(URL
   return async(name,full)=>{const q=await fetch("/replay?n="+encodeURIComponent(name),{cache:"no-store"});if(!q.ok)throw new Error("missing");const buf=await q.arrayBuffer();if(!w)make();const id=++n;const r=await new Promise(ok=>{wait[id]=ok;w.postMessage({id,buf,name,full},[buf])});if(r.err)throw new Error(r.err);return r}})();
 
 /* ---- the coach ----
-   Each rule looks at one habit, measured the same way for you and for the top scorers of your own matches. */
+   It doesn't guess what good flying is. For every habit it looks at all the pilots in your own matches, checks how the ones who did it
+   came out next to the ones who didn't, and only says something when your matches back it up. Arcade, realistic and simulator battles,
+   and air and ground battles, are kept apart. Practice matches against bots don't count. */
+const RULESN={arcade:"Arcade",realistic:"Realistic",sim:"Simulator"}, kindOf=m=>{const r=RULESN[m.rules],t={air:"air battle",ground:"ground battle",naval:"naval battle"}[m.mode]||"battle",s=(r?r+" "+t:t[0].toUpperCase()+t.slice(1));return m.pr?s+", practice":s};
 const coach=(()=>{
-  const med=a=>{a=a.filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y);return a.length?a[a.length>>1]:null},pct=(a,f)=>a.length?a.filter(f).length/a.length:null,H=m=>{const v=conv.alt(m),r=metric?100:500;return(Math.round(v/r)*r).toLocaleString("en-US")+(metric?" m":" ft")},KM=m=>metric?(m/1000).toFixed(m<9500?1:0)+" km":(m/1852).toFixed(m<18000?1:0)+" nm",P=x=>Math.round(x*100)+"%";
-  const pool=list=>{const L=[],S=[],D=[];for(const l of list){L.push(l);S.push(...l.s);if(l.d)D.push(l.d)}return{L,S,D}};
-  const RULES={
-    climb:{modes:["air"],val:g=>g.L.length>2?med(g.L.map(l=>l.a)):null,better:1,gap:(a,b)=>(b-a)/b,min:.22,
-      title:(a,b)=>`Fly higher`,why:(a,b)=>`You spend your matches around ${H(a)}. The top scorers in the same matches fly around ${H(b)}. Height gives your missiles more reach and gives you more time to get away from theirs.`,
-      goal:(a,b)=>{const t=Math.min(b,Math.max(a+1200,a*1.5));return{t,text:`Keep your average height above ${H(t)}`}},got:(c,t)=>{const v=med(c.me.map(l=>l.a));return v==null?null:{ok:v>=t,v:H(v)}}},
-    shothigh:{modes:["air"],val:g=>g.S.filter(s=>s[1]>8e3).length>3?med(g.S.filter(s=>s[1]>8e3).map(s=>s[2])):null,better:1,gap:(a,b)=>(b-a)/b,min:.25,
-      title:()=>`Launch long shots from higher up`,why:(a,b)=>`Your long shots leave the rail at about ${H(a)}. Theirs leave at about ${H(b)}, where the air is thin and a missile keeps its speed.`,
-      goal:(a,b)=>{const t=Math.min(b,Math.max(a+1200,a*1.5));return{t,text:`Take your long shots from above ${H(t)}`}},got:(c,t)=>{const s=c.me.flatMap(l=>l.s).filter(s=>s[1]>8e3),v=med(s.map(s=>s[2]));return v==null?null:{ok:v>=t,v:H(v)}}},
-    defend:{modes:["air","ground"],val:g=>{const d=g.D.filter(d=>!d.s&&d.r>1500);return d.length>3?med(d.map(d=>d.u)):null},better:1,gap:(a,b)=>(b-a)/Math.max(b,20),min:.25,
-      title:()=>`Turn hard when a missile is coming`,why:(a,b)=>`In the 8 seconds before you were shot down, you usually turned only ${Math.round(a)}\u00B0. ${b>a?`The top scorers turned ${Math.round(b)}\u00B0 before they went down. `:""}Turn so the missile is off your side, and drop height.`,
-      goal:(a,b)=>{const t=Math.max(60,Math.min(110,b*1.4));return{t,text:`When you get a missile warning, break at least ${Math.round(t)}\u00B0`}},got:(c,t)=>{const d=c.me.map(l=>l.d).filter(d=>d&&!d.s&&d.r>1500);return d.length?{ok:med(d.map(x=>x.u))>=t,v:Math.round(med(d.map(x=>x.u)))+"\u00B0"}:{ok:true,v:"never caught by one"}}},
-    flares:{modes:["air","ground"],val:g=>{const d=g.D.filter(d=>!d.s);return d.length>4?pct(d,x=>x.fl>0):null},better:1,gap:(a,b)=>b-a,min:.1,
-      title:()=>`Use your flares and chaff sooner`,why:(a,b)=>`In ${P(1-a)} of your losses you hadn\u2019t dropped any countermeasures in the last 7 seconds. For the top scorers it\u2019s ${P(1-b)}.`,
-      goal:()=>({t:1,text:`Drop countermeasures on every missile warning`}),got:c=>{const d=c.me.map(l=>l.d).filter(d=>d&&!d.s);return d.length?{ok:d.filter(x=>x.fl>0).length*2>=d.length,v:`${d.filter(x=>x.fl>0).length} of ${d.length} losses`}:{ok:true,v:"no losses"}}},
-    tunnel:{modes:["air","ground"],val:g=>{const d=g.D.filter(d=>!d.s&&d.i!=null);return d.length>4?pct(d,x=>x.i<10):null},better:-1,gap:(a,b)=>a-b,min:.1,
-      title:()=>`Shoot, then turn away`,why:(a,b)=>`${P(a)} of your losses came within 10 seconds of your own launch. For the top scorers it\u2019s ${P(b)}. After firing, turn 40 to 50\u00B0 off and only keep the lock if the missile needs it.`,
-      goal:()=>({t:1,text:`Turn away right after each launch`}),got:c=>{const d=c.me.map(l=>l.d).filter(d=>d&&!d.s);return{ok:!d.some(x=>x.i!=null&&x.i<10),v:`${d.filter(x=>x.i!=null&&x.i<10).length} losses right after a shot`}}},
-    first:{modes:["air"],val:g=>g.L.filter(l=>l.f!=null).length>3?med(g.L.map(l=>l.f)):null,better:-1,gap:(a,b)=>(a-b)/b,min:.25,
-      title:()=>`Get your first missile away sooner`,why:(a,b)=>`Your first missile usually leaves ${Math.round(a)} seconds in. Theirs leaves at ${Math.round(b)}. An early long shot makes the other side turn away first.`,
-      goal:(a,b)=>{const t=Math.round((a+b)/2/5)*5;return{t,text:`First missile away within ${t} seconds`}},got:(c,t)=>{const v=(c.me[0]||{}).f;return v==null?{ok:false,v:"no shots"}:{ok:v<=t,v:Math.round(v)+" s"}}},
-    speed:{modes:["air","ground"],val:g=>{const d=g.D.filter(d=>!d.s);return d.length>4?med(d.map(d=>d.v)):null},better:1,gap:(a,b)=>(b-a)/b,min:.15,
-      title:()=>`Keep your speed up`,why:(a,b)=>`You were doing about ${Math.round(conv.spd(a))} ${metric?"km/h":"kt"} when you got hit. The top scorers were at ${Math.round(conv.spd(b))}. Speed is what lets you turn out of trouble.`,
-      goal:(a,b)=>({t:b*.95,text:`Stay above ${Math.round(conv.spd(b*.95)/50)*50} ${metric?"km/h":"kt"} near enemies`}),got:(c,t)=>{const d=c.me.map(l=>l.d).filter(d=>d&&!d.s);return d.length?{ok:med(d.map(x=>x.v))>=t,v:Math.round(conv.spd(med(d.map(x=>x.v))))+(metric?" km/h":" kt")}:{ok:true,v:"no losses"}}}
+  const med=a=>{a=a.filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y);return a.length?a[a.length>>1]:null},sum=a=>a.reduce((x,y)=>x+y,0),R=(x,s)=>Math.round(x/s)*s;
+  const H=m=>{const v=conv.alt(m),r=metric?100:500;return R(v,r).toLocaleString("en-US")+(metric?" m":" ft")},KM=m=>metric?(m/1000).toFixed(m<9500?1:0)+" km":(m/1852).toFixed(m<18000?1:0)+" nm",P=x=>Math.round(x*100)+"%",D=x=>Math.round(x)+"\u00B0";
+  const near=ms=>ms.flatMap(m=>((m.q||{}).me||[]).map(q=>({m,t:q[0],off:q[1],hit:q[2]}))), shots=ms=>ms.flatMap(m=>m.c.me.flatMap(l=>l.s.map(s=>({m,l,hit:s[0],r:s[1],alt:s[2],cr:s[4],t:s[5]})))), dead=ms=>ms.flatMap(m=>m.c.me.map(l=>l.d).filter(d=>d&&!d.s).map(d=>({m,...d})));
+  // kills for each loss among the pilots who were closest to a value, and where on the scale it was highest
+  function curve(L,i,mine){const a=L.filter(l=>l[i]!=null).sort((x,y)=>x[i]-y[i]),n=a.length;if(n<120||mine==null)return null;const w=Math.max(50,Math.round(n*.24)),kd=s=>{const q=a.slice(s,s+w);const k=sum(q.map(l=>l[0])),d=sum(q.map(l=>l[1]));return{kd:k/Math.max(1,d),x:q[w>>1][i],e:1/Math.max(1,k)+1/Math.max(1,d)}};
+    let k=a.findIndex(l=>l[i]>=mine);if(k<0)k=n;const at=kd(Math.max(0,Math.min(n-w,k-(w>>1))));let best=at;for(let s=0;s<=n-w;s+=Math.max(1,w>>3)){const q=kd(s);if(q.kd>best.kd)best=q}if(Math.log(best.kd/Math.max(.05,at.kd))<2*Math.sqrt(best.e+at.e))return null;return{at:at.kd,best:best.kd,x:best.x,n}}
+  const step=(a,b,k)=>b>a?Math.min(b,Math.max(a+(b-a)*.45,a*k)):b;
+  const HABITS={
+    beam:{name:"Turned away from missiles",up:1,f:P,val:ms=>{const q=near(ms);return q.length?q.filter(x=>x.off>=75).length/q.length:null},others:p=>{const o=p.near,n=sum(o.map(x=>x[0]));return n?(o[2][0]+o[3][0])/n:null},
+      tip(a,b,p){const o=p.near,t=o[0][0]+o[1][0],T=(o[0][1]+o[1][1])/t,S=o[2][1]/o[2][0];if(t<60||o[2][0]<40||a>.6||!(T/S>1.15))return null;const all=(o[0][1]+o[1][1]+o[2][1])/(t+o[2][0]);if(T-S<1.8*Math.sqrt(all*(1-all)*(1/t+1/o[2][0])))return null;
+        return{w:T/S*(1.6-a),t:.5,title:"Turn side-on to missiles",why:`When a missile got close, you were still pointed at it ${P(1-a)} of the time. The other pilots: ${P(1-b)}.`,proof:["How often a close missile hit",[["Flying at it",P(T),T/Math.max(T,S),1],["Side-on to it",P(S),S/Math.max(T,S)]]],aim:"When a missile comes, turn until it\u2019s off your wingtip",
+          see:pick(near([...p.use]).filter(x=>x.off<75),x=>x.hit,x=>x.hit?"You flew at this one and it hit":"You flew at this one")}},
+      got:(m,t)=>{const q=near([m]);if(!q.length)return{ok:true,v:"no missile got close"};const n=q.filter(x=>x.off>=75).length;return{ok:n/q.length>=t,v:`turned away from ${n} of ${q.length}`}}},
+    climb:{name:"Average height",up:1,f:H,i:2,val:ms=>med(ms.flatMap(m=>m.c.me.map(l=>l.a))),
+      tip(a,b,p){const c=curve(p.L,2,a);if(!c||c.best/Math.max(.05,c.at)<1.3||c.x<a*1.2)return null;const t=step(a,c.x,1.5);
+        return{w:Math.min(3,c.best/Math.max(.05,c.at)),t,title:"Fly higher",why:`You average about ${H(a)}. The pilots who did best in your matches averaged about ${H(c.x)}.`,proof:["Kills for each loss",[[`Around ${H(a)}`,c.at.toFixed(1),c.at/c.best,1],[`Around ${H(c.x)}`,c.best.toFixed(1),1]]],aim:`Keep your average height above ${H(t)}`,
+          see:pick(dead(p.use).filter(d=>d.up>2500),()=>1,d=>`Shot down from ${H(d.up)} above you`)}},
+      got:(m,t)=>{const v=med(m.c.me.map(l=>l.a));return v==null?null:{ok:v>=t,v:H(v)}}},
+    crank:{name:"Turn after shooting",up:1,f:D,i:3,val:ms=>med(shots(ms).map(s=>s.cr)),
+      tip(a,b,p){const c=curve(p.L,3,a);if(!c||c.best/Math.max(.05,c.at)<1.3||c.x<a+12)return null;const t=Math.min(50,step(a,c.x,1.5));
+        return{w:Math.min(3,c.best/Math.max(.05,c.at)),t,title:"Shoot, then turn away",why:`Ten seconds after you fire, you\u2019re usually only ${D(a)} off your target. The pilots who did best were about ${D(c.x)} off.`,proof:["Kills for each loss",[[`About ${D(a)}`,c.at.toFixed(1),c.at/c.best,1],[`About ${D(c.x)}`,c.best.toFixed(1),1]]],aim:`After each launch, turn about ${Math.max(30,R(t,5))}\u00B0 away`,
+          see:pick(shots(p.use).filter(s=>s.cr!=null&&s.cr<20&&s.t!=null),s=>s.l.d&&s.l.d.t>s.t&&s.l.d.t-s.t<30,s=>s.l.d&&s.l.d.t>s.t&&s.l.d.t-s.t<30?`You followed this shot in and were shot down ${Math.round(s.l.d.t-s.t)} seconds later`:"You followed this shot in")}},
+      got:(m,t)=>{const v=med(shots([m]).map(s=>s.cr));return v==null?null:{ok:v>=t,v:D(v)}}},
+    range:{name:"Distance you shoot from",up:0,f:KM,i:4,val:ms=>med(shots(ms).map(s=>s.r)),
+      tip(a,b,p){const c=curve(p.L,4,a);if(!c||c.best/Math.max(.05,c.at)<1.3||Math.abs(c.x-a)<a*.2)return null;const nearer=c.x<a,t=nearer?Math.max(c.x,a*.7):Math.min(c.x,a*1.4);
+        return{w:Math.min(3,c.best/Math.max(.05,c.at))*.9,t:nearer?-t:t,title:nearer?"Wait for a closer shot":"Shoot from further out",why:`You usually shoot from ${KM(a)}. The pilots who did best in your matches usually shot from about ${KM(c.x)}.`,proof:["Kills for each loss",[[`Around ${KM(a)}`,c.at.toFixed(1),c.at/c.best,1],[`Around ${KM(c.x)}`,c.best.toFixed(1),1]]],aim:nearer?`Hold your shots until you\u2019re inside ${KM(t)}`:`Take your shots from beyond ${KM(t)}`,
+          see:pick(shots(p.use).filter(s=>!s.hit&&s.t!=null&&(nearer?s.r>t*1.4:s.r<t*.6)),()=>1,s=>`A miss from ${KM(s.r)}`)}},
+      got:(m,t)=>{const v=med(shots([m]).map(s=>s.r));return v==null?null:{ok:t<0?v<=-t:v>=t,v:KM(v)}}}
   };
+  // newest example that fits best
+  function pick(l,first,say){l=l.filter(x=>!x.m.gone&&x.t!=null).sort((a,b)=>b.m.at-a.m.at||b.t-a.t);const x=l.find(first)||l[0];return x?{m:x.m,t:x.t,text:say(x)}:null}
+  const key=m=>m.mode+" "+(m.rules||"?"), ok=m=>m.v===3&&m.c&&m.c.me.length&&!m.pr&&m.mode!=="naval"&&m.rules;
+  const groups=ms=>{const o={};for(const m of ms)if(ok(m))o[key(m)]=(o[key(m)]||0)+1;return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,n])=>({k,n}))};
   const BANDS=[[0,5e3],[5e3,12e3],[12e3,20e3],[20e3,35e3],[35e3,1e6]];
-  function study(ms,mode){
-    const use=ms.filter(m=>m.c&&m.mode===mode).sort((a,b)=>b.at-a.at).slice(0,mode==="air"?30:12); if(use.length<3) return{n:use.length,tips:[]};
-    const A=pool(use.flatMap(m=>m.c.me)),Bq=pool(use.flatMap(m=>m.c.top.flatMap(t=>t.l))),tips=[];
-    for(const id in RULES){const r=RULES[id];if(!r.modes.includes(mode))continue;const a=r.val(A),b=r.val(Bq);if(a==null||b==null)continue;const g=r.gap(a,b);if(g>=r.min)tips.push({id,a,b,w:g/r.min,title:r.title(a,b),why:r.why(a,b),...r.goal(a,b)})}
-    tips.sort((x,y)=>y.w-x.w); if(tips.some(t=>t.id==="climb")){const i=tips.findIndex(t=>t.id==="shothigh");if(i>=0)tips.push(...tips.splice(i,1))}
-    const bands=BANDS.map(([a,b])=>{const s=A.S.filter(s=>s[1]!=null&&s[1]>=a&&s[1]<b);return{a,b,n:s.length,h:s.filter(s=>s[0]).length}}),good=bands.filter(b=>b.n>=5).sort((x,y)=>y.h/y.n-x.h/x.n)[0];
-    const rate=g=>g.S.length?g.S.filter(s=>s[0]).length/g.S.length:0,half=Math.ceil(use.length/2),kd=l=>{const p=pool(l.flatMap(m=>m.c.me));return p.L.length?l.reduce((n,m)=>n+m.kills.length,0)/Math.max(1,l.reduce((n,m)=>n+m.deaths.length,0)):0};
-    const by={};for(const d of A.D)if(!d.s&&d.w){const w=replay.WPN(d.w);by[w]=(by[w]||0)+1}
-    return{n:use.length,tips:tips.slice(0,3),bands,good,hit:rate(A),topHit:rate(Bq),kl:use.reduce((n,m)=>n+m.kills.length,0)/Math.max(1,A.L.length),life:med(A.L.map(l=>l.n)),topLife:med(Bq.L.map(l=>l.n)),now:kd(use.slice(0,half)),was:kd(use.slice(half)),killers:Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4),losses:A.D.length}}
-  const grade=(m,g)=>{const r=g&&RULES[g.id];if(!r||!m.c||g.mode!==m.mode||!m.c.me.length)return null;return r.got(m.c,g.t)};
-  return{study,grade,KM,H,P}})();
+  function study(ms,k){
+    const use=ms.filter(m=>ok(m)&&key(m)===k).sort((a,b)=>b.at-a.at).slice(0,40);if(use.length<3)return{n:use.length,k,tips:[]};
+    const near4=[0,1,2,3].map(i=>[sum(use.map(m=>m.q.o[i][0])),sum(use.map(m=>m.q.o[i][1]))]),p={use,near:near4,L:use.flatMap(m=>m.e)},tips=[],hab=[];
+    const late=use.slice(0,Math.min(5,Math.ceil(use.length/2))),early=use.slice(late.length);
+    for(const id in HABITS){const h=HABITS[id],a=h.val(use),b=h.others?h.others(p):med(p.L.map(l=>l[h.i]));if(a==null||b==null)continue;const t=h.tip(a,b,p);if(t)tips.push({id,...t});
+      const now=h.val(late),was=early.length>1?h.val(early):null,g=was?(now-was)/Math.max(Math.abs(was),id==="beam"?.2:1e-6):0;hab.push({id,name:h.name,you:h.f(now??a),was:was==null?"\u2013":h.f(was),others:h.f(b),way:now==null||was==null||Math.abs(g)<.12?0:h.up?Math.sign(g):0,line:use.slice(0,16).map(m=>h.val([m])).reverse()})}
+    tips.sort((x,y)=>y.w-x.w);
+    const S=shots(use).filter(s=>s.r!=null),bands=BANDS.map(([a,b],i)=>{const s=S.filter(s=>s.r>=a&&s.r<b),on=sum(use.map(m=>m.q.b[i][0])),oh=sum(use.map(m=>m.q.b[i][1]));return{n:s.length,h:s.filter(s=>s.hit).length,o:on?oh/on:0,on}}),good=bands.filter(b=>b.n>=5&&b.h).sort((x,y)=>y.h/y.n-x.h/x.n)[0];
+    const kd=l=>sum(l.map(m=>m.kills.length))/Math.max(1,sum(l.map(m=>m.deaths.length))),by={};for(const d of dead(use))if(d.w){const w=replay.WPN(d.w);by[w]=(by[w]||0)+1}
+    const fl=[0,1].map(i=>[sum(use.map(m=>m.q.f[i][0])),sum(use.map(m=>m.q.f[i][1]))]),on=sum(bands.map(b=>b.on)),okd=sum(p.L.map(l=>l[0]))/Math.max(1,sum(p.L.map(l=>l[1])));
+    return{n:use.length,k,tips:tips.slice(0,3),hab,bands,good,hit:S.length?S.filter(s=>s.hit).length/S.length:0,oHit:on?sum(bands.map(b=>b.o*b.on))/on:0,kd:kd(use),okd,now:kd(late),was:early.length>1?kd(early):null,late:late.length,near:near4,fl,pilots:p.L.length,missiles:sum(near4.map(x=>x[0])),killers:Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4)}}
+  const grade=(m,g)=>{const r=g&&HABITS[g.id];return r&&ok(m)&&g.k===key(m)?r.got(m,g.t):null};
+  const kname=k=>{const[a,r]=k.split(" "),b=r==="sim"?"simulator":r;return`${b} ${a}`};
+  /* The numbers friends compare, for one kind of battle. */
+  function card(ms,k){const use=ms.filter(m=>ok(m)&&key(m)===k);if(!use.length)return null;const S=shots(use).filter(s=>s.r!=null),n=use.length,K=sum(use.map(m=>m.kills.length)),L=sum(use.map(m=>m.deaths.length)),r=(x,d=2)=>x==null?null:+x.toFixed(d);
+    return{n,kd:r(K/Math.max(1,L)),km:r(K/n),hit:S.length>4?r(S.filter(s=>s.hit).length/S.length,3):null,st:r(sum(use.map(m=>m.stops||0))/n),best:Math.max(...use.map(m=>m.kills.length)),air:r(sum(use.map(m=>m.fly||0))/n,0),beam:near(use).length>4?r(HABITS.beam.val(use)):null,alt:r(HABITS.climb.val(use),0),rng:r(HABITS.range.val(use),0),top:Math.max(...use.map(m=>m.top||0))}}
+  return{study,grade,groups,card,key,ok,kname,has:id=>id in HABITS,KM,H,P}})();
 
 const book=(()=>{
-  const B=$("book"); let ms=[],tab="last",cur=null,have=new Set(),bad=new Set(),dir=null,busy=false,left=0,total=0,started=Date.now(),cmode="air",fresh=null,shot=null;
-  const goal=()=>{try{return JSON.parse(store.get("goal","null"))}catch{return null}};
+  const B=$("book"); let ms=[],tab="last",cur=null,have=new Set(),bad=new Set(),dir=null,busy=false,left=0,total=0,started=Date.now(),cmode="",fresh=null,shot=null,F={r:"",t:"",j:""},prac=false,pals=[];
+  const goal=()=>{try{const g=JSON.parse(store.get("goal","null"));return g&&g.k&&coach.has(g.id)?g:null}catch{return null}};
   const idleNow=()=>!$("wait").hidden&&!$("wait").classList.contains("go")&&!demo;
-  async function start(){ms=(await db.all("m")).filter(m=>m&&m.v===2);ms.sort((a,b)=>b.at-a.at);ms.forEach(m=>have.add(m.f));learn();paintGoal();for(;;){try{await scan()}catch{}await sleep(left?250:6000)}}
+  async function start(){ms=(await db.all("m")).filter(m=>m&&m.v>=2);ms.sort((a,b)=>b.at-a.at);ms.forEach(m=>{if(m.v===3)have.add(m.f)});pals=((await db.get("k","pals"))||[]).map(clean).filter(Boolean);learn();paintGoal();for(;;){try{await scan()}catch{}await sleep(left?250:6000)}}
   function learn(){const m=ms.find(m=>m.name);if(m&&m.name!==store.get("wtname",""))store.set("wtname",m.name)}
   async function scan(){
     if(!idleNow()||busy||replay.on) return; const q=await fetch("/replays",{cache:"no-store"}).then(r=>r.json()).catch(()=>null);if(!q)return;const was=dir;dir=q.ok?q.dir:null;if(was!==dir&&!B.hidden)paint();if(!q.ok)return;
-    const todo=q.list.filter(r=>!have.has(r.n)&&!bad.has(r.n)&&Date.now()-r.t>4000&&r.s>2000); total=Math.max(total,todo.length+ms.length);left=todo.length; if(!left){if(!B.hidden)progress();return}
+    const todo=q.list.filter(r=>!have.has(r.n)&&!bad.has(r.n)&&Date.now()-r.t>4000&&r.s>2000); if(q.list.length){const on=new Set(q.list.map(r=>r.n));for(const m of ms)m.gone=!on.has(m.f)}left=todo.length; if(!left){if(!B.hidden)progress();return}
     const r=todo[0],isNew=r.t>started-90000;busy=true;
     try{const {sum}=await reader(r.n,false);const g=goal();if(isNew&&g){const k=coach.grade(sum,g);if(k){sum.goal={text:g.text,...k}}}
-      await keepMap(sum);have.add(r.n);ms.push(sum);ms.sort((a,b)=>b.at-a.at);await db.put("m",r.n,sum);learn();left--;
-      if(isNew){newGoal(sum.mode);fresh=sum;if(cfg.debrief&&sum.fly>20&&$("setup").hidden&&idleNow()){cur=sum;tab="last";show()}}else if(left<=0&&!goal()){newGoal("air",true);if(!goal())newGoal("ground",true)}
+      await keepMap(sum);have.add(r.n);const old=ms.findIndex(m=>m.f===r.n);if(old>=0){if(ms[old].goal&&!sum.goal)sum.goal=ms[old].goal;ms.splice(old,1)}ms.push(sum);ms.sort((a,b)=>b.at-a.at);await db.put("m",r.n,sum);learn();left--;
+      if(isNew){newGoal(coach.key(sum));fresh=sum;if(cfg.debrief&&sum.fly>20&&$("setup").hidden&&idleNow()){cur=sum;tab="last";show()}}else if(left<=0&&!goal())for(const g of coach.groups(ms))newGoal(g.k,true)
     }catch(e){bad.add(r.n);left--}finally{busy=false}
     if(!B.hidden&&(tab!=="last"||!cur))paint();else progress();
   }
-  function newGoal(mode,soft){const s=coach.study(ms,mode),t=s.tips[0],g=goal();if(!t){return}if(soft&&g)return;
+  function newGoal(k,soft){const s=coach.study(ms,k),t=s.tips[0],g=goal();if(!t||soft&&g)return;
     // keep a goal until it has been met twice, then move on to the next habit
-    if(g&&g.mode===mode){const met=ms.filter(m=>m.goal&&m.goal.text===g.text).slice(0,2);if(!(met.length===2&&met.every(m=>m.goal.ok))&&s.tips.some(x=>x.id===g.id))return;const nx=s.tips.find(x=>x.id!==g.id)||t;store.set("goal",JSON.stringify({id:nx.id,t:nx.t,text:nx.text,mode}));return paintGoal()}
-    store.set("goal",JSON.stringify({id:t.id,t:t.t,text:t.text,mode}));paintGoal()}
-  function paintGoal(){const g=goal(),e=$("wGoal");e.hidden=!g||!cfg.coach;if(g)e.replaceChildren(el("b",{},"Next match"),el("span",{},g.text))}
+    if(g&&g.k!==k)return;if(g){const met=ms.filter(m=>m.goal&&m.goal.text===g.text).slice(0,2);if(!(met.length===2&&met.every(m=>m.goal.ok))&&s.tips.some(x=>x.id===g.id))return;const nx=s.tips.find(x=>x.id!==g.id)||t;return setGoal(nx,k)}
+    setGoal(t,k)}
+  function setGoal(t,k){store.set("goal",JSON.stringify({id:t.id,t:t.t,text:t.aim,k}));paintGoal()}
+  function paintGoal(){const g=goal(),e=$("wGoal");e.hidden=!g||!cfg.coach;if(g)e.replaceChildren(el("b",{},"Next match"),el("span",{},g.text));G.n=0;G.s=0;G.txt="";paintLive(null)}
+  /* during a match: the goal stays on the map, and a height goal counts along with your own altimeter */
+  const G={n:0,s:0,at:0,txt:""};
+  function paintLive(st){const e=$("lGoal"),g=goal(),on=!!g&&cfg.liveGoal&&live()&&!tank;if(e.hidden===on)e.hidden=!on;if(!on)return;let v="",c="";const now=Date.now();
+    if(g.id==="climb"&&st){const h=num(st,"H, m"),u=flying();if(h!==null&&u){if(now-G.at>900){G.at=now;G.s+=h;G.n++}}if(G.n>3){const a=G.s/G.n;v=`Average so far ${coach.H(a)}`;c=a>=g.t?"ok":"low"}}
+    const k=g.text+v+c;if(k===G.txt)return;G.txt=k;e.className=c;e.replaceChildren(el("span",{},g.text),v?el("b",{},v):"")}
+  const newMatch=()=>{G.n=0;G.s=0;G.txt=""};
   /* the map picture only exists while a match runs, so keep a copy for the replay */
   let mapAt=0;async function snapMap(){if(demo||!rawImg||!info||imgGen===mapAt||!img)return;mapAt=imgGen;try{const c=document.createElement("canvas");c.width=c.height=1024;c.getContext("2d").drawImage(rawImg,0,0,1024,1024);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));shot={at:Date.now(),min:info.map_min,max:info.map_max,blob:b};await db.put("k","last",shot)}catch{}}
   async function keepMap(m){const s=shot||await db.get("k","last");if(s&&s.at>m.at-60000&&s.at<m.at+m.len*1000+240000)await db.put("k","map:"+m.level,s)}
-  async function watch(m,b){const o=b&&b.textContent;if(b){b.disabled=true;b.textContent="Loading\u2026"}try{const {view,sum}=await reader(m.f,true);let map=await db.get("k","map:"+m.level);if(map){const i=await createImageBitmap(map.blob);map={img:i,min:map.min,max:map.max}}
-      if(!replay.open(view,sum,map)){say2("This PC\u2019s browser can\u2019t show 3D graphics, so the replay can\u2019t play here.");return}B.hidden=true}catch(e){say2(e.message==="missing"?"War Thunder has deleted that replay file. The numbers are still saved here.":"That replay couldn\u2019t be read.")}finally{if(b){b.disabled=false;b.textContent=o}}}
+  async function watch(m,b,from){const o=b&&b.textContent;if(b){b.disabled=true;b.textContent="Loading\u2026"}try{const {view,sum}=await reader(m.f,true);let map=await db.get("k","map:"+m.level);if(map){const i=await createImageBitmap(map.blob);map={img:i,min:map.min,max:map.max}}
+      if(!replay.open(view,sum,map,from)){say2("This PC\u2019s browser can\u2019t show 3D graphics, so the replay can\u2019t play here.");return}B.hidden=true}catch(e){say2(e.message==="missing"?"War Thunder has deleted that replay file. The numbers are still saved here.":"That replay couldn\u2019t be read.")}finally{if(b){b.disabled=false;b.textContent=o}}}
   function say2(t){const e=$("bMsg");e.textContent=t;clearTimeout(say2.t);say2.t=setTimeout(()=>{e.textContent=""},7000)}
   const jet=m=>m?replay.NAME(m):"Ground vehicle",when=m=>{const d=new Date(m.at);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})},sp=k=>k?Math.round(conv.spd(k)).toLocaleString("en-US")+(metric?" km/h":" kt"):"\u2013",who=n=>(n||"").replace(/@.*$/,"");
   const res=m=>m.won==="success"?"Victory":m.won==="fail"?"Defeat":"";
@@ -2184,42 +2231,83 @@ const book=(()=>{
     if(!ev.length)list.append(el("p",{class:"dim"},"No air kills and no losses in this one."));
     const g=m.goal&&el("div",{class:"gl "+(m.goal.ok?"ok":"no")},el("b",{},m.goal.ok?"Goal met":"Goal missed"),el("span",{},m.goal.text+". You: "+m.goal.v+"."));
     const L=m.land&&el("div",{class:"gl"},el("b",{},`Landing ${m.land.score}`),el("span",{},`Touched down at ${sp(m.land.v)}, sinking ${m.land.sink} m/s.`));
-    const b=el("button",{class:"go",onclick:()=>watch(m,b)},"Watch the 3D replay");
-    return el("div",{id:"bLast"},el("div",{class:"hd"},el("div",{class:"art",html:u?craft(u.shape):craft(fav().shape)}),el("div",{},el("h1",{},m.place),el("p",{class:"sub2"},[res(m),m.mode==="air"?"Air battle":"Ground battle",jet(m.jet),when(m)].filter(Boolean).join(", ")))),
+    const b=el("button",{class:"go",onclick:()=>watch(m,b)},"Watch the 3D replay"),sv=el("button",{onclick:()=>picture(m,sv)},"Save as a picture");
+    return el("div",{id:"bLast"},el("div",{class:"hd"},el("div",{class:"art",html:u?craft(u.shape):craft(fav().shape)}),el("div",{},el("h1",{},m.place),el("p",{class:"sub2"},[res(m),kindOf(m),jet(m.jet),when(m)].filter(Boolean).join(", ")))),
       el("div",{class:"sts"},stat("Air kills",m.kills.length,"gold"),m.ground?stat("Ground kills",m.ground):"",stat("Losses",m.deaths.length),stat("In the air",replay.mm(m.fly)),stat("Top speed",sp(m.top)),stat("Highest",m.hi?coach.H(m.hi):"\u2013"),m.stops?stat("Missiles shot down",m.stops,"gold"):"",m.evades?stat("Missiles dodged",m.evades):"",m.g?stat("Hardest turn",m.g.toFixed(1)+" G"):""),
-      el("div",{class:"two"},list,el("div",{class:"side2"},g||"",L||"",...tipsFor(m))),el("div",{class:"foot"},b,cur&&ms.length>1?el("button",{class:"txt",onclick:()=>{tab="log";cur=null;paint()}},"All matches"):""));
+      el("div",{class:"two"},list,el("div",{class:"side2"},g||"",L||"",...tipsFor(m))),el("div",{class:"foot"},m.gone?"":b,sv,cur&&ms.length>1?el("button",{class:"txt",onclick:()=>{tab="log";cur=null;paint()}},"All matches"):""));
   }
-  function tipsFor(m){const s=coach.study(ms,m.mode),t=s.tips[0];return t?[el("div",{class:"gl tip"},el("b",{},t.title),el("span",{},t.why),el("button",{class:"txt",onclick:()=>{tab="coach";cmode=m.mode;paint()}},"More from the coach"))]:[]}
+  function tipsFor(m){if(m.pr)return[el("p",{class:"dim"},"Practice against bots, so this one doesn\u2019t count for the coach or your totals.")];const k=coach.key(m),s=coach.study(ms,k),t=s.tips[0];return t?[el("div",{class:"gl tip"},el("b",{},t.title),el("span",{},t.why),el("button",{class:"txt",onclick:()=>{tab="coach";cmode=k;paint()}},"More from the coach"))]:[]}
+  const cap=t=>t?t[0].toUpperCase()+t.slice(1):t,seg=(l,v,f)=>el("div",{class:"seg"},...l.map(([k,t])=>el("button",{"aria-pressed":pressed(k===v),onclick:()=>{f(k);paint()}},t)));
+  const proof=p=>el("div",{class:"prf"},el("span",{},p[0]),...p[1].map(([t,v,w,me])=>el("div",{class:me?"me":""},el("span",{},t),el("div",{class:"bb"},el("i",{style:`width:${Math.max(3,Math.min(100,w*100))}%`})),el("b",{},v))));
+  function spark(l){const v=l.filter(x=>x!=null);if(v.length<3)return el("span",{},"");const a=Math.min(...v),b=Math.max(...v),n=l.length-1,p=l.map((x,i)=>x==null?null:[2+i/n*96,22-(b>a?(x-a)/(b-a):.5)*18]).filter(Boolean);return el("div",{html:`<svg viewBox="0 0 100 26" aria-hidden="true"><polyline points="${p.map(q=>q.map(z=>z.toFixed(1)).join()).join(" ")}"/><circle cx="${p[p.length-1][0].toFixed(1)}" cy="${p[p.length-1][1].toFixed(1)}" r="2.6"/></svg>`})}
   function coachTab(){
-    const modes=["air","ground"].filter(k=>ms.some(m=>m.mode===k&&m.c));if(!modes.includes(cmode))cmode=modes[0]||"air";const s=coach.study(ms,cmode),g=goal();
-    const sw=modes.length>1?el("div",{class:"seg"},...modes.map(k=>el("button",{"aria-pressed":pressed(cmode===k),onclick:()=>{cmode=k;paint()}},k==="air"?"Air battles":"Ground battles"))):"";
-    if(s.n<3)return el("div",{},el("div",{class:"ctop"},el("h1",{},"Coach"),sw),el("p",{class:"sub2"},`The coach needs at least 3 ${cmode} battles in an aircraft to see a pattern. It has ${s.n}.`));
-    const tip=(t,i)=>el("div",{class:"ct"+(g&&g.id===t.id&&g.mode===cmode?" on":"")},el("em",{},String(i+1)),el("div",{},el("h3",{},t.title),el("p",{},t.why),el("p",{class:"aim"},t.text+".")),g&&g.id===t.id&&g.mode===cmode?el("small",{},"Your goal for the next match"):el("button",{onclick:()=>{store.set("goal",JSON.stringify({id:t.id,t:t.t,text:t.text,mode:cmode}));paintGoal();paint()}},"Make this my goal"));
-    const mx=Math.max(...s.bands.map(b=>b.n?b.h/b.n:0),.01),names=metric?["Under 5 km","5 to 12","12 to 20","20 to 35","Over 35 km"]:["Under 2.7 nm","2.7 to 6.5","6.5 to 11","11 to 19","Over 19 nm"];
-    const bars=el("div",{class:"bands"},...s.bands.map((b,i)=>el("div",{class:b===s.good?"best":""},el("span",{},names[i]),el("div",{class:"bb"},el("i",{style:`width:${b.n?b.h/b.n/mx*100:0}%`})),el("b",{},b.n?coach.P(b.h/b.n):"\u2013"),el("small",{},b.n===1?"1 shot":b.n+" shots"))));
-    return el("div",{id:"bCoach"},el("div",{class:"ctop"},el("h1",{},"Coach"),sw),el("p",{class:"sub2"},`From your last ${s.n} ${cmode} battles, next to the top scorers in those same matches.`),
-      el("div",{class:"two"},el("div",{},...(s.tips.length?s.tips.map(tip):[el("p",{class:"dim"},"No clear weak spot right now. You fly about the same as the top scorers in your matches.")])),
-        el("div",{class:"side2"},el("h2",{},"Your missile hit rate by distance"),bars,s.good?el("p",{class:"dim"},`Your best distance is ${names[BI(s)].toLowerCase().replace(/ km| nm/,"")} ${metric?"km":"nm"}.`):"",
-          el("h2",{},"You and the top scorers"),el("div",{class:"cmp"},el("span",{},""),el("span",{},"You"),el("span",{},"Top"),el("span",{},"Missiles that hit"),el("b",{},coach.P(s.hit)),el("span",{},coach.P(s.topHit)),el("span",{},"Typical time alive"),el("b",{},replay.mm(s.life||0)),el("span",{},replay.mm(s.topLife||0))),
-          s.was||s.now?el("p",{class:"dim"},`Kills for each loss: ${s.now.toFixed(1)} in your newest matches, ${s.was.toFixed(1)} before that.`):"",
-          s.killers.length?el("h2",{},"What gets you"):"",s.killers.length?el("p",{},s.killers.map(([w,n])=>`${w} (${n})`).join(", ")):"")),
-      el("p",{class:"fine"},"The top scorers had a good match by definition, so read this as what works, not as a promise."))}
-  const BI=s=>s.bands.indexOf(s.good);
+    const gs=coach.groups(ms);if(!gs.length)return el("div",{},el("h1",{},"Coach"),el("p",{class:"sub2"},"The coach needs at least 3 matches of one kind in an aircraft. Practice against bots doesn\u2019t count."));
+    if(!gs.some(g=>g.k===cmode))cmode=gs[0].k;const s=coach.study(ms,cmode),g=goal(),sw=gs.length>1?seg(gs.map(g=>[g.k,cap(coach.kname(g.k))]),cmode,k=>{cmode=k}):"";
+    if(s.n<3)return el("div",{},el("div",{class:"ctop"},el("h1",{},"Coach"),sw),el("p",{class:"sub2"},`The coach needs at least 3 ${coach.kname(cmode)} battles to see a pattern. It has ${s.n}.`));
+    const tip=(t,i)=>{const on=g&&g.id===t.id&&g.k===cmode,b=t.see&&el("button",{onclick:()=>watch(t.see.m,b,t.see.t)},"Show me in the replay");
+      return el("div",{class:"ct"+(on?" on":"")},el("em",{},String(i+1)),el("div",{},el("h3",{},t.title),el("p",{},t.why),proof(t.proof),el("p",{class:"aim"},t.aim+".")),el("div",{class:"cb"},on?el("small",{},"Your goal for the next match"):el("button",{onclick:()=>{setGoal(t,cmode);paint()}},"Make this my goal"),b||"",b?el("span",{},t.see.text+", "+t.see.m.place):""))};
+    const mx=Math.max(...s.bands.map(b=>Math.max(b.n?b.h/b.n:0,b.o)),.01),names=metric?["Under 5 km","5 to 12","12 to 20","20 to 35","Over 35 km"]:["Under 2.7 nm","2.7 to 6.5","6.5 to 11","11 to 19","Over 19 nm"];
+    const bars=el("div",{class:"bands"},...s.bands.map((b,i)=>el("div",{class:b===s.good?"best":""},el("span",{},names[i]),el("div",{class:"bb"},el("i",{style:`width:${b.n?b.h/b.n/mx*100:0}%`}),b.on>9?el("u",{style:`left:${b.o/mx*100}%`}):""),el("b",{},b.n?coach.P(b.h/b.n):"\u2013"),el("small",{},b.n===1?"1 shot":b.n+" shots"))));
+    const hab=el("div",{class:"hab"},...["","Before","Lately","Others",""].map(t=>el("span",{},t)),...s.hab.flatMap(h=>[el("span",{},h.name),el("span",{},h.was),el("b",{class:h.way>0?"ok":h.way<0?"no":""},h.you),el("span",{},h.others),spark(h.line)]));
+    const fl=s.fl,fr=fl.every(f=>f[0]>60)?fl.map(f=>f[1]/f[0]):null;
+    return el("div",{id:"bCoach"},el("div",{class:"ctop"},el("h1",{},"Coach"),sw),el("p",{class:"sub2"},`From your last ${s.n} ${coach.kname(cmode)} battles, ${s.pilots.toLocaleString("en-US")} flights by other pilots and ${s.missiles.toLocaleString("en-US")} missiles that got close to someone.`),
+      el("div",{class:"two"},el("div",{},...(s.tips.length?s.tips.map(tip):[el("p",{class:"dim"},"Nothing stands out right now. Your matches don\u2019t show a habit that\u2019s clearly costing you.")]),el("h2",{},"Your habits"),hab,el("p",{class:"dim"},`\u201CLately\u201D is your last ${s.late} matches.`)),
+        el("div",{class:"side2"},el("h2",{},"Your missile hit rate by distance"),bars,el("p",{class:"dim"},"The white marks are the other pilots."),
+          el("h2",{},"You and everyone else"),el("div",{class:"cmp"},el("span",{},""),el("span",{},"You"),el("span",{},"Others"),el("span",{},"Kills for each loss"),el("b",{},s.kd.toFixed(1)),el("span",{},s.okd.toFixed(1)),el("span",{},"Missiles that hit"),el("b",{},coach.P(s.hit)),el("span",{},coach.P(s.oHit))),
+          s.was!=null?el("p",{class:"dim"},`Your last ${s.late} matches: ${s.now.toFixed(1)} kills for each loss. Before that: ${s.was.toFixed(1)}.`):"",
+          s.killers.length?el("h2",{},"What gets you"):"",s.killers.length?el("p",{},s.killers.map(([w,n])=>`${w} (${n})`).join(", ")):"",
+          el("h2",{},"How the coach works"),el("p",{class:"dim"},"It measures every pilot in your matches, not just you. Then it checks how the ones who did something came out next to the ones who didn\u2019t. You only get a tip when the gap is too big to put down to luck. It\u2019s still a pattern, not proof."),
+          fr?el("p",{class:"dim"},`It doesn\u2019t push flares and chaff, because your matches can\u2019t show whether they helped: ${coach.P(fr[1])} of close missiles hit pilots who used them and ${coach.P(fr[0])} hit pilots who didn\u2019t. People mostly drop them when they\u2019re already in trouble.`):"")))}
   function logTab(){
-    if(!ms.length) return empty(); const per={};let K=0,D=0,F=0,best=ms[0],lb=null;for(const m of ms){K+=m.kills.length;D+=m.deaths.length;F+=m.fly||0;if(m.kills.length>best.kills.length)best=m;if(m.land&&(!lb||m.land.score>lb.land.score))lb=m;if(m.jet){const p=per[m.jet]||(per[m.jet]={n:0,k:0,d:0,f:0});p.n++;p.k+=m.kills.length;p.d+=m.deaths.length;p.f+=m.fly||0}}
-    const dur=s=>s>3600?(s/3600).toFixed(1)+" h":Math.round(s/60)+" min",jets=Object.entries(per).sort((a,b)=>b[1].n-a[1].n).slice(0,6);
-    const rows=el("div",{class:"rows"});for(const m of ms.slice(0,150)){const b=el("button",{class:"rw",onclick:()=>{cur=m;tab="last";paint()}},el("span",{class:"w"},when(m)),el("b",{},m.place),el("span",{class:"j"},jet(m.jet)),el("span",{class:"k"},`${m.kills.length} `+(m.kills.length===1?"kill":"kills")),el("span",{class:"d"},`${m.deaths.length} `+(m.deaths.length===1?"loss":"losses")),el("span",{class:"r "+m.won},res(m)));rows.append(b)}
-    return el("div",{id:"bLog"},el("h1",{},"Logbook"),el("div",{class:"sts"},stat("Matches",ms.length),stat("Air kills",K.toLocaleString("en-US"),"gold"),stat("Losses",D),stat("Kills for each loss",(K/Math.max(1,D)).toFixed(1)),stat("In the air",dur(F)),stat("Missiles shot down",ms.reduce((n,m)=>n+(m.stops||0),0)),stat("Best match",best.kills.length+" kills"),lb?stat("Best landing",lb.land.score):""),
-      el("div",{class:"two"},rows,el("div",{class:"side2 jets"},...jets.map(([id,p])=>el("div",{class:"jt"},el("div",{html:craft((BYID[id]||fav()).shape)}),el("div",{},el("b",{},jet(id)),el("span",{},`${p.n} matches, ${p.k} kills, ${p.d} losses`)))))))}
+    if(!ms.length) return empty();const np=ms.filter(m=>m.pr).length,base=ms.filter(m=>prac||!m.pr);
+    const has=(k,v)=>base.some(m=>m[k]===v),RL=[["","All"],...["realistic","arcade","sim"].filter(r=>has("rules",r)).map(r=>[r,RULESN[r]])],TL=[["","All"],...[["air","Air"],["ground","Ground"],["naval","Naval"]].filter(t=>has("mode",t[0]))];
+    if(!RL.some(r=>r[0]===F.r))F.r="";if(!TL.some(t=>t[0]===F.t))F.t="";const jl=[...new Set(base.map(m=>m.jet).filter(Boolean))];if(!jl.includes(F.j))F.j="";
+    const L=base.filter(m=>(!F.r||m.rules===F.r)&&(!F.t||m.mode===F.t)&&(!F.j||m.jet===F.j));
+    const sel=el("select",{"aria-label":"Aircraft",onchange:()=>{F.j=sel.value;paint()}},el("option",{value:""},"All aircraft"),...jl.sort((a,b)=>jet(a)<jet(b)?-1:1).map(j=>el("option",{value:j},jet(j))));sel.value=F.j;
+    const bar=el("div",{class:"flt"},RL.length>2?seg(RL,F.r,k=>{F.r=k}):"",TL.length>2?seg(TL,F.t,k=>{F.t=k}):"",jl.length>1?sel:"",np?el("button",{class:"txt",onclick:()=>{prac=!prac;paint()}},prac?"Hide practice":np===1?"Show 1 practice match":`Show ${np} practice matches`):"");
+    if(!L.length)return el("div",{id:"bLog"},el("h1",{},"Logbook"),bar,el("p",{class:"sub2"},"No matches fit that."));
+    const per={};let K=0,D=0,T=0,best=L[0],lb=null;for(const m of L){K+=m.kills.length;D+=m.deaths.length;T+=m.fly||0;if(m.kills.length>best.kills.length)best=m;if(m.land&&(!lb||m.land.score>lb.land.score))lb=m;if(m.jet){const p=per[m.jet]||(per[m.jet]={n:0,k:0,d:0});p.n++;p.k+=m.kills.length;p.d+=m.deaths.length}}
+    const dur=s=>s>3600?(s/3600).toFixed(1)+" h":Math.round(s/60)+" min",jets=Object.entries(per).sort((a,b)=>b[1].n-a[1].n).slice(0,6),pl=(n,a,b)=>`${n} `+(n===1?a:b);
+    const rows=el("div",{class:"rows"});for(const m of L.slice(0,150))rows.append(el("button",{class:"rw",onclick:()=>{cur=m;tab="last";paint()}},el("span",{class:"w"},when(m)),el("span",{class:"pl"},el("b",{},m.place),el("small",{},kindOf(m))),el("span",{class:"j"},jet(m.jet)),el("span",{class:"k"},pl(m.kills.length,"kill","kills")),el("span",{class:"d"},pl(m.deaths.length,"loss","losses")),el("span",{class:"r "+m.won},res(m))));
+    return el("div",{id:"bLog"},el("h1",{},"Logbook"),bar,el("div",{class:"sts"},stat("Matches",L.length),stat("Air kills",K.toLocaleString("en-US"),"gold"),stat("Losses",D),stat("Kills for each loss",(K/Math.max(1,D)).toFixed(1)),stat("In the air",dur(T)),stat("Missiles shot down",L.reduce((n,m)=>n+(m.stops||0),0)),stat("Best match",pl(best.kills.length,"kill","kills")),lb?stat("Best landing",lb.land.score):""),
+      el("div",{class:"two"},rows,el("div",{class:"side2 jets"},...jets.map(([id,p])=>el("div",{class:"jt"},el("div",{html:craft((BYID[id]||fav()).shape)}),el("div",{},el("b",{},jet(id)),el("span",{},`${pl(p.n,"match","matches")}, ${pl(p.k,"kill","kills")}, ${pl(p.d,"loss","losses")}`)))))))}
+  /* ---- friends: everyone shares a code with their totals. No server, and no names of other players. ---- */
+  const NUMS=["n","kd","km","hit","st","best","air","beam","alt","rng","top"],GK=/^(air|ground) (arcade|realistic|sim)$/;
+  function clean(o){try{const n=String(o.n||"").replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,24),g={};if(!n||!o.g||typeof o.g!=="object")return null;for(const k in o.g){if(!GK.test(k))continue;const c={};for(const x of NUMS){const v=o.g[k][x];c[x]=typeof v==="number"&&isFinite(v)?Math.max(0,Math.min({kd:999,km:200,hit:1,beam:1,st:99,best:200,top:5000,alt:3e4,rng:3e5,air:2e4}[x]||1e5,v)):null}if(c.n)g[k]=c}return Object.keys(g).length?{n,at:typeof o.at==="number"&&isFinite(o.at)?Math.min(Date.now(),Math.max(0,o.at)):0,g}:null}catch{return null}}
+  const mine=()=>{const g={};for(const x of coach.groups(ms)){const c=coach.card(ms,x.k);if(c)g[x.k]=c}return{n:who(store.get("wtname",""))||cfg.call||"You",at:Date.now(),g}};
+  const pack=o=>"WTM1."+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  function unpack(t){const m=/WTM1\.([A-Za-z0-9_-]{20,6000})/.exec(t||"");if(!m)return null;try{const b=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))))}catch{return null}}
+  const savePals=()=>db.put("k","pals",pals);
+  function palsTab(){
+    const me=mine(),has=Object.keys(me.g).length>0,inp=el("input",{type:"text",placeholder:"Paste a friend\u2019s code","aria-label":"Friend\u2019s code",onkeydown:e=>{if(e.key==="Enter")add()}});
+    const add=()=>{const o=unpack(inp.value);if(!o)return say2("That isn\u2019t a full code. Copy the whole thing, starting with WTM1.");if(o.n===me.n)return say2("That\u2019s your own code. Send it to a friend, and paste theirs here.");if(pals.length>=8&&!pals.some(p=>p.n===o.n))return say2("That\u2019s 8 friends already. Remove one first.");pals=pals.filter(p=>p.n!==o.n);pals.push(o);savePals();paint();say2(`${o.n} added.`)};
+    const cp=el("button",{class:"go",onclick:async()=>{const t=pack(mine());try{await navigator.clipboard.writeText(t);say2("Copied. Paste it to your friends on Discord.")}catch{inp.value=t;inp.select();say2("Press Ctrl+C to copy the code in the box.")}}},"Copy my code");
+    const head=[el("h1",{},"Friends"),el("p",{class:"sub2"},"Send your code to friends and paste theirs here. It only holds your name and totals. Swap codes again whenever you want fresh numbers."),el("div",{class:"row2 pal"},has?cp:"",inp,el("button",{onclick:add},"Add friend"))];
+    if(!has)return el("div",{},...head,el("p",{class:"dim"},"Your own code is ready after your first match that isn\u2019t practice."));
+    const ks=[...new Set([...Object.keys(me.g),...pals.flatMap(p=>Object.keys(p.g))])];if(!ks.includes(pmode))pmode=ks[0];const all=[me,...pals],C=all.map(p=>p.g[pmode]||null);
+    const ROWS=[["Kills for each loss","kd",v=>v.toFixed(1),1],["Kills per match","km",v=>v.toFixed(1),1],["Best match","best",v=>`${v} kills`,1],["Missiles that hit","hit",coach.P,1],["Missiles shot down per match","st",v=>v.toFixed(1),1],["Turned away from missiles","beam",coach.P,1],["Time in the air per match","air",v=>replay.mm(v),0],["Top speed","top",sp,1],["Average height","alt",coach.H,0],["Shoots from","rng",coach.KM,0],["Matches","n",v=>String(v),0]];
+    const t=el("div",{class:"pt",style:`grid-template-columns:minmax(9em,1.3fr) repeat(${all.length},minmax(5.4em,1fr))`},el("span",{},""),...all.map((p,i)=>el("div",{class:"ph"},el("b",{},i?p.n:"You"),i?el("small",{},p.at?"from "+new Date(p.at).toLocaleDateString(undefined,{month:"short",day:"numeric"}):""):"",i?el("button",{class:"txt",onclick:()=>{pals=pals.filter(q=>q!==p);savePals();paint()}},"Remove"):"")));
+    for(const [name,k,f,win] of ROWS){const v=C.map(c=>c?c[k]:null),good=v.filter(x=>x!=null),mx=Math.max(...good);t.append(el("span",{},name),...v.map(x=>el("span",{class:"pv"+(win&&good.length>1&&x!=null&&x===mx&&good.some(y=>y<mx)?" top":"")},x==null?"\u2013":f(x))))}
+    return el("div",{id:"bPals"},...head,ks.length>1?el("div",{class:"flt"},seg(ks.map(k=>[k,cap(coach.kname(k))]),pmode,k=>{pmode=k})):"",el("div",{class:"ptw"},t),pals.length?el("p",{class:"dim"},"Gold is the best of the group. With only a few matches the numbers still jump around a lot."):el("p",{class:"dim"},"Just you so far. Add a friend to see who\u2019s ahead."))}
+  let pmode="";
+  /* one match as a picture, without other players\u2019 names */
+  async function picture(m,b){const W=1200,H=675,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),f=(w,z,i)=>x.font=`${i?"italic ":""}${w} ${z}px "Barlow Semi Condensed",Bahnschrift,sans-serif`,tx=(t,X,Y,col,a)=>{x.fillStyle=col;x.textAlign=a||"left";x.fillText(t,X,Y)};
+    const q=x.createLinearGradient(0,0,W,H);q.addColorStop(0,"#111b1a");q.addColorStop(1,"#05080a");x.fillStyle=q;x.fillRect(0,0,W,H);x.fillStyle=ACC;x.fillRect(0,0,W,8);
+    const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=art((BYID[m.jet]||fav()).shape)});if(im){x.save();x.translate(950,300);x.rotate(.62);x.shadowColor="rgba(0,0,0,.8)";x.shadowBlur=40;x.imageSmoothingQuality="high";x.drawImage(im,-215,-215,430,430);x.restore()}
+    f(800,82,1);let z=82;while(x.measureText(m.place).width>700&&z>40)f(800,z-=4,1);tx(m.place,60,126,"#eef3ec");f(500,30);tx([res(m),kindOf(m),jet(m.jet)].filter(Boolean).join(", "),62,172,"#a5b4ae");tx(when(m),62,210,"#7f918b");
+    const S=[[m.kills.length,m.kills.length===1?"air kill":"air kills","#ffc451"],[m.deaths.length,m.deaths.length===1?"loss":"losses","#eef3ec"]];if(m.ground)S.push([m.ground,"ground kills","#eef3ec"]);if(m.stops)S.push([m.stops,"missiles shot down","#ffc451"]);let X=60;for(const [v,t,col] of S){f(800,120,1);tx(String(v),X,370,col);const w=x.measureText(String(v)).width;f(500,28);tx(t,X+4,408,"#a5b4ae");X+=Math.max(w,x.measureText(t).width)+46}
+    f(500,27);let Y=474;for(const k of m.kills.slice(0,4)){tx(replay.mm(k.t),62,Y,"#7f918b");tx(replay.NAME(k.m||"an aircraft"),142,Y,"#ffc451");const w=x.measureText(replay.NAME(k.m||"an aircraft")).width;if(k.w)tx(replay.WPN(k.w),142+w+18,Y,"#a5b4ae");Y+=38}if(m.kills.length>4)tx(`and ${m.kills.length-4} more`,142,Y,"#a5b4ae");
+    f(500,26);tx([m.top?"Top speed "+sp(m.top):"",m.hi?"Highest "+coach.H(m.hi):""].filter(Boolean).join("    "),W-60,H-44,"#bccac3","right");tx(who(m.name),W-60,H-82,"#eef3ec","right");
+    const bl=await new Promise(r=>c.toBlob(r,"image/png"));if(!bl)return say2("Couldn\u2019t make the picture.");const a=el("a",{href:URL.createObjectURL(bl),download:`${m.place} ${new Date(m.at-new Date(m.at).getTimezoneOffset()*6e4).toISOString().slice(0,10)}.png`.replace(/[^\w .-]/g,"")});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);say2("Saved to your Downloads folder.")}
   function empty(){
     const i=el("input",{type:"text",placeholder:"C:\\\u2026\\War Thunder\\Replays","aria-label":"Replays folder"}),go=async()=>{const q=await fetch("/replays?set="+encodeURIComponent(i.value),{headers:{"X-WT":"1"}}).then(r=>r.json()).catch(()=>null);if(q&&q.ok){dir=q.dir;left=1;paint()}else say2("No replays in that folder. In War Thunder, open Community, Replays, and press the folder button to see where they are.")};
     return el("div",{},el("h1",{},"Flight log"),dir?el("p",{class:"sub2"},left?"Reading your saved matches. The first ones show up here in a few seconds.":"No saved matches yet. They appear here after your next one."):el("div",{},el("p",{class:"sub2"},"Couldn\u2019t find War Thunder\u2019s replay folder. Start the game once with this open, or paste the folder here."),el("div",{class:"row2"},i,el("button",{class:"go",onclick:go},"Use this folder"))))}
-  function paint(){progress();for(const b of $("bTabs").children)b.setAttribute("aria-pressed",pressed(b.dataset.t===tab));const y=$("bBody").scrollTop;$("bBody").replaceChildren(tab==="last"?last():tab==="coach"?coachTab():logTab());$("bBody").scrollTop=y}
+  function paint(){progress();for(const b of $("bTabs").children)b.setAttribute("aria-pressed",pressed(b.dataset.t===tab));const y=$("bBody").scrollTop;$("bBody").replaceChildren(tab==="last"?last():tab==="coach"?coachTab():tab==="pals"?palsTab():logTab());$("bBody").scrollTop=y}
   function show(t){if(t)tab=t;B.hidden=false;paint();const f=B.querySelector(".go")||$("bClose");f.focus()}
   const close=()=>{B.hidden=true;cur=null};
   for(const b of $("bTabs").children)b.onclick=()=>{tab=b.dataset.t;if(tab==="last")cur=null;$("bBody").scrollTop=0;paint()};
   $("bClose").onclick=close;$("wLog").onclick=()=>{cur=null;show("last")};addEventListener("keydown",e=>{if(e.key==="Escape"&&!B.hidden&&!replay.on)close()});
-  return{start,show,close,back(){B.hidden=false;paint()},snapMap,paintGoal,get on(){return !B.hidden},test:{ms:()=>ms,study:m=>coach.study(ms,m),watch:i=>watch(ms[i]),left:()=>left}};
+  return{start,show,close,back(){B.hidden=false;paint()},snapMap,paintGoal,paintLive,newMatch,get on(){return !B.hidden},test:{ms:()=>ms,study:k=>coach.study(ms,k),pack:()=>pack(mine()),unpack,pals:()=>pals,G,watch:i=>watch(ms[i]),left:()=>left}};
 })();
 
 /* ---------- screen effects and gold highlights ---------- */
